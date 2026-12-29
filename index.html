@@ -1,0 +1,2847 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="terracotta">
+  <title>La Europa Feudal — Misión Interactiva 2.º ESO · Cáceres</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Terracotta) */
+      --background: #f9f3eb;
+      --surface-container-low: #f3e9dc;
+      --surface-container: #ede0d0;
+      --surface-container-high: #e4d4c0;
+      --surface-paper: #fdf9f3;
+
+      /* Ink */
+      --on-surface: #261b15;
+      --on-surface-variant: #57483f;
+
+      /* Borders */
+      --outline: #9e8a78;
+      --outline-variant: #dfd0be;
+      --featured-border: #c98a6b;
+      --badge-emerald-border: #b5d6c9;
+      --secondary-btn-border: #c4b29e;
+
+      /* Accents */
+      --primary: #b84a24;
+      --primary-hover: #9c3d1c;
+      --on-primary: #ffffff;
+      --primary-container: #f7ebe0;
+      --on-primary-container: #7d2e12;
+      --secondary: #8f6524;
+      --secondary-container: #f4ebd8;
+      --tertiary: #1d6356;
+      --tertiary-container: #e1efe9;
+      --on-tertiary-container: #13473d;
+      --error: #b82929;
+      --error-container: #fbe8e8;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1d6356;
+      --positive-container: #e1efe9;
+      --warning: #8f6524;
+      --warning-container: #f5ebd6;
+      --focus: #b84a24;
+
+      /* Data series */
+      --data-1: #b84a24;
+      --data-2: #1d6356;
+      --data-3: #b5893e;
+      --data-4: #8c3838;
+      --data-context: #a39384;
+
+      /* Fonts */
+      --font-headline: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --font-label: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-arch: 28px 28px 6px 6px;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --soft-shadow: 0 4px 18px rgb(38 27 21 / 0.04);
+      --soft-shadow-raised: 0 8px 28px rgb(38 27 21 / 0.08);
+      --warm-hairline: 1px solid var(--outline-variant);
+      --brass-gradient: linear-gradient(90deg, #d8c3b0, #b5893e, #d8c3b0);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.4rem, 1.5rem + 3.6vw, 4.25rem);
+      --headline-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+      --subhead-size: clamp(1.25rem, 1.08rem + 0.6vw, 1.55rem);
+      --body-size: clamp(1.02rem, 0.98rem + 0.2vw, 1.125rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    /* UDL Clear Reading Mode */
+    body.udl-easy-read {
+      --body-size: clamp(1.125rem, 1.06rem + 0.35vw, 1.28rem);
+      line-height: 1.85;
+      letter-spacing: 0.012em;
+    }
+    body.udl-easy-read p {
+      margin-bottom: var(--space-lg);
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1120px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    p {
+      margin-top: 0;
+      margin-bottom: var(--space-md);
+      max-width: 68ch;
+    }
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.06;
+      letter-spacing: -0.015em;
+      color: var(--on-surface);
+    }
+    .title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+    }
+    .section-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .subhead {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .lead-prose {
+      font-size: clamp(1.08rem, 1.02rem + 0.3vw, 1.25rem);
+      color: var(--on-surface-variant);
+      max-width: 64ch;
+    }
+
+    /* Ornament divider */
+    .ornament-rule {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-block: var(--space-lg);
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .ornament-rule::before,
+    .ornament-rule::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--brass-gradient);
+    }
+
+    /* Badges */
+    .badge-emerald {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      border: 1px solid var(--badge-emerald-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-terracotta {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 1px solid var(--featured-border);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .badge-brass {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--secondary-container);
+      color: var(--secondary);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-short) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--secondary-btn-border);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-low);
+    }
+    .btn-emerald {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-emerald:hover:not(:disabled) {
+      box-shadow: var(--soft-shadow);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Hero & Arch Cards */
+    .hero-header {
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-md);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hero-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .arch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .arch-card {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-arch);
+      padding: var(--space-lg) var(--space-md) var(--space-md);
+      text-align: center;
+      box-shadow: var(--soft-shadow);
+      transition: transform var(--dur-short) var(--ease-out),
+                  box-shadow var(--dur-short) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-xs);
+    }
+    .arch-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--soft-shadow-raised);
+    }
+    .arch-card.is-featured {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .arch-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .arch-value {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.4rem + 1.4vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.1;
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    .arch-caption {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    /* Navigation & Mission Strip */
+    .mission-nav {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .nav-links-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .nav-pill.is-done {
+      background: var(--tertiary-container);
+      border-color: var(--badge-emerald-border);
+      color: var(--on-tertiary-container);
+    }
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      border-radius: var(--rounded-full);
+      background: var(--surface-container-high);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+    .udl-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+      border-top: var(--warm-hairline);
+    }
+    .udl-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Inline Glossary Terms */
+    .glos-term {
+      background: transparent;
+      border: none;
+      border-bottom: 2px dotted var(--tertiary);
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      padding: 0 2px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .glos-term:hover,
+    body.udl-highlight-terms .glos-term {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .term-inspector {
+      position: fixed;
+      bottom: var(--space-lg);
+      right: var(--space-lg);
+      z-index: 40;
+      max-width: 360px;
+      width: calc(100vw - 2rem);
+      background: var(--surface-paper);
+      border: 2px solid var(--tertiary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      box-shadow: var(--soft-shadow-raised);
+      display: none;
+    }
+    .term-inspector.is-open {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Panels and Sections */
+    .surface-band {
+      background: var(--surface-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      border: var(--warm-hairline);
+    }
+    .panel-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--soft-shadow);
+    }
+    .module-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      box-shadow: var(--soft-shadow);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--warm-hairline);
+    }
+    .module-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+    .module-summary {
+      background: var(--surface-container-low);
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .module-summary ul {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .extremadura-callout {
+      background: var(--primary-container);
+      border: 1px solid var(--featured-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Interactive Diagram Containers */
+    .interactive-lab {
+      background: var(--surface-container-low);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .lab-detail-box {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 112px;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1px solid var(--secondary-btn-border);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .chip-btn:hover {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .chip-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* SVG Schematics */
+    .svg-stage {
+      width: 100%;
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      overflow: hidden;
+    }
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .svg-hotspot {
+      cursor: pointer;
+      transition: opacity var(--dur-micro) var(--ease-out),
+                  transform var(--dur-micro) var(--ease-out);
+    }
+    .svg-hotspot:hover {
+      opacity: 0.88;
+    }
+    .svg-hotspot.is-selected {
+      stroke: var(--primary);
+      stroke-width: 3;
+    }
+    .svg-fill-paper { fill: var(--surface-paper); }
+    .svg-fill-sand { fill: var(--surface-container-low); }
+    .svg-fill-plaster { fill: var(--surface-container); }
+    .svg-fill-high { fill: var(--surface-container-high); }
+    .svg-fill-primary { fill: var(--primary); }
+    .svg-fill-primary-soft { fill: var(--primary-container); }
+    .svg-fill-tertiary { fill: var(--tertiary); }
+    .svg-fill-tertiary-soft { fill: var(--tertiary-container); }
+    .svg-fill-brass { fill: var(--secondary-container); }
+    .svg-fill-ink { fill: var(--on-surface); }
+    .svg-stroke-ink { stroke: var(--on-surface); }
+    .svg-stroke-brass { stroke: var(--secondary); }
+    .svg-stroke-outline { stroke: var(--outline); }
+    .svg-text-dark { fill: var(--on-surface); font-family: var(--font-body); font-weight: 700; }
+    .svg-text-light { fill: var(--on-primary); font-family: var(--font-body); font-weight: 700; }
+    .svg-text-muted { fill: var(--on-surface-variant); font-family: var(--font-body); font-weight: 600; }
+
+    /* Curriculum details & tables */
+    details.curriculo-box {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.curriculo-box summary {
+      cursor: pointer;
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+    }
+    details.curriculo-box summary::-webkit-details-marker { display: none; }
+    .curriculo-table-wrap {
+      overflow-x: auto;
+      margin-top: var(--space-md);
+    }
+    table.edu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.edu-table th {
+      background: var(--surface-container);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 2px solid var(--outline-variant);
+    }
+    table.edu-table td {
+      padding: var(--space-md);
+      border-bottom: var(--warm-hairline);
+      vertical-align: top;
+    }
+
+    /* Glossary Grid */
+    .glossary-controls {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .input-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .text-area {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-paper);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 1rem;
+    }
+    .text-area {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+    .text-input:focus, .text-area:focus {
+      border-color: var(--primary);
+      outline: 2px solid var(--primary-container);
+    }
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .glossary-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    /* Practice Zone */
+    .practice-grid {
+      display: grid;
+      gap: var(--space-xl);
+    }
+    .matching-board {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+      gap: var(--space-lg);
+    }
+    .match-column {
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+    }
+    .match-btn {
+      min-height: 48px;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-paper);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  border-color var(--dur-micro) var(--ease-out);
+    }
+    .match-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      border-color: var(--featured-border);
+    }
+    .match-btn.is-selected {
+      background: var(--secondary-container);
+      border-color: var(--secondary);
+      font-weight: 700;
+    }
+    .match-btn.is-matched {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+
+    /* Dilemmas */
+    .dilemma-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .dilemma-card {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .dilemma-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Quiz */
+    .quiz-list {
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .quiz-question {
+      background: var(--surface-paper);
+      border: var(--warm-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-options {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .quiz-opt-btn {
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .quiz-opt-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+    }
+    .quiz-opt-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-tertiary-container);
+      font-weight: 600;
+    }
+    .quiz-opt-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--error);
+      font-weight: 600;
+    }
+    .feedback-box {
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      font-size: 0.9375rem;
+      display: none;
+    }
+    .feedback-box.is-visible { display: block; }
+    .feedback-box.is-ok {
+      background: var(--positive-container);
+      border-left: 4px solid var(--positive);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-box.is-ko {
+      background: var(--error-container);
+      border-left: 4px solid var(--error);
+      color: var(--on-surface);
+    }
+
+    /* Final Challenge */
+    .scaffold-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .checklist-grid {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-container-low);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--warm-hairline);
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .check-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Footer */
+    footer.sources-footer {
+      border-top: var(--warm-hairline);
+      padding-top: var(--space-lg);
+      padding-bottom: var(--space-xl);
+      color: var(--on-surface-variant);
+      font-size: 0.9rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .module-split,
+      .matching-board,
+      .glossary-controls {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .module-card,
+      .surface-band {
+        padding: var(--space-md);
+      }
+      .term-inspector {
+        right: var(--space-md);
+        bottom: var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<main class="page-grid">
+
+  <!-- 1. INICIO / MISIÓN DEL CABALLERO O DAMA -->
+  <header id="inicio" class="hero-header">
+    <div class="hero-top-row">
+      <span class="kicker">
+        <i data-lucide="shield" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Geografía e Historia · 2.º ESO · Cáceres (Extremadura)
+      </span>
+      <span class="badge-emerald">Decreto 110/2022 · Enfoque DUA</span>
+    </div>
+
+    <h1 class="title">La Europa <em>Feudal</em>: De los Castillos a las Catedrales</h1>
+    <p class="lead-prose">
+      Crónica interactiva para recorrer mil años de historia medieval —desde las murallas de Cáceres y los castillos de Extremadura hasta los monasterios románicos y las rutas de las Cruzadas— superando retos paso a paso para obtener el título de Maestre del Patrimonio.
+    </p>
+
+    <div class="ornament-rule" aria-hidden="true">◆ Misión del Escudero y la Dama · Nivel Medieval ◆</div>
+
+    <!-- Arch Metrics Row -->
+    <section aria-label="Panel de progreso de la misión" class="arch-grid">
+      <article class="arch-card">
+        <span class="arch-label">Cronología</span>
+        <span class="arch-value">V – XV</span>
+        <span class="arch-caption">476 a 1453 / 1492</span>
+      </article>
+      <article class="arch-card is-featured">
+        <span class="arch-label">Tu rango actual</span>
+        <span class="arch-value" id="hud-rank">Aspirante</span>
+        <span class="arch-caption" id="hud-rank-next">Siguiente rango: 150 XP</span>
+      </article>
+      <article class="arch-card">
+        <span class="arch-label">Sellos de dominio</span>
+        <span class="arch-value" id="hud-seals">0 / 6</span>
+        <span class="arch-caption">Módulos completados</span>
+      </article>
+      <article class="arch-card">
+        <span class="arch-label">Experiencia</span>
+        <span class="arch-value" id="hud-xp">0 XP</span>
+        <span class="arch-caption" id="hud-quiz-stat">Test: sin iniciar</span>
+      </article>
+    </section>
+
+    <!-- Mission Navigation & UDL Controls -->
+    <nav class="mission-nav" aria-label="Navegación de la misión y controles DUA">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+        <span class="kicker">Ruta de aprendizaje paso a paso</span>
+        <span id="hud-progress-pct" style="font-weight:700; font-size:0.875rem; color:var(--tertiary);">0% de la crónica completada</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="mission-progressbar">
+        <div class="progress-fill" id="mission-progress-fill"></div>
+      </div>
+
+      <div class="nav-links-row">
+        <a class="nav-pill" href="#curriculo">Currículo Extremadura</a>
+        <a class="nav-pill" href="#glosario">Glosario</a>
+        <a class="nav-pill" id="pill-m1" href="#modulo-1">1. Feudalismo</a>
+        <a class="nav-pill" id="pill-m2" href="#modulo-2">2. Sociedad</a>
+        <a class="nav-pill" id="pill-m3" href="#modulo-3">3. El Feudo</a>
+        <a class="nav-pill" id="pill-m4" href="#modulo-4">4. Monasterios</a>
+        <a class="nav-pill" id="pill-m5" href="#modulo-5">5. Románico</a>
+        <a class="nav-pill" id="pill-m6" href="#modulo-6">6. Cruzadas</a>
+        <a class="nav-pill" href="#practica">Zona Práctica</a>
+        <a class="nav-pill" href="#autoevaluacion">Autoevaluación</a>
+        <a class="nav-pill" href="#reto-final">Reto Final</a>
+      </div>
+
+      <div class="udl-bar">
+        <div class="udl-controls">
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-udl-read" onclick="toggleEasyRead()">
+            <i data-lucide="book-open" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Lectura clara
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" id="btn-udl-terms" onclick="toggleHighlightTerms()">
+            <i data-lucide="sparkles" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Resaltar conceptos clave
+          </button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="exportStudentWork()">
+            <i data-lucide="download" style="width:16px;height:16px;" aria-hidden="true"></i>
+            Exportar cuaderno
+          </button>
+        </div>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-all" onclick="handleResetProgress(this)">
+          <i data-lucide="rotate-ccw" style="width:16px;height:16px;" aria-hidden="true"></i>
+          Reiniciar misión
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 2. ALINEACIÓN CURRICULAR (DECRETO 110/2022 EXTREMADURA) -->
+  <section id="curriculo" aria-labelledby="curriculo-heading">
+    <details class="curriculo-box" open>
+      <summary id="curriculo-heading">
+        <span>Alineación Curricular · Decreto 110/2022 (Geografía e Historia · 2.º ESO Extremadura)</span>
+        <span class="badge-brass">Competencias y Criterios</span>
+      </summary>
+      <p style="margin-top:var(--space-md);">
+        Esta experiencia educativa integra los principios del <strong>Diseño Universal para el Aprendizaje (DUA)</strong> —múltiples formas de representación, implicación y expresión— con los saberes básicos y criterios del <strong>Decreto 110/2022, de 22 de agosto</strong>, por el que se establece la ordenación y el currículo de la ESO en Extremadura.
+      </p>
+      <div class="curriculo-table-wrap">
+        <table class="edu-table">
+          <thead>
+            <tr>
+              <th>Competencia Específica (LOMLOE / D. 110/2022)</th>
+              <th>Criterio de Evaluación (2.º ESO)</th>
+              <th>Conexión en esta web</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CE.1</strong> Buscar, seleccionar, tratar y organizar información histórica de fuentes diversas con rigor crítico.</td>
+              <td><strong>1.1 / 1.2</strong> Interpretar esquemas cronológicos, términos específicos y fuentes históricas sobre la Edad Media.</td>
+              <td>Glosario interactivo, líneas temporales y esquemas visuales en los módulos 1 a 6.</td>
+            </tr>
+            <tr>
+              <td><strong>CE.2</strong> Indagar y argumentar sobre problemas históricos relevantes desde una perspectiva multicausal y contextualizada.</td>
+              <td><strong>2.1 / 2.2</strong> Explicar las causas del nacimiento del feudalismo, el papel de la Iglesia y los factores de las Cruzadas.</td>
+              <td>Simulador del pacto de vasallaje (M1), barbecho (M3), Cruzadas (M6) y dilemas históricos.</td>
+            </tr>
+            <tr>
+              <td><strong>CE.5</strong> Analizar de forma crítica la desigualdad social, los derechos y deberes en las sociedades históricas y actuales.</td>
+              <td><strong>5.1</strong> Comparar la sociedad estamental feudal con los principios democráticos de igualdad ciudadana.</td>
+              <td>Pirámide estamental interactiva (M2) y Reto Final de reflexión histórica.</td>
+            </tr>
+            <tr>
+              <td><strong>CE.6</strong> Conocer, valorar y proteger el patrimonio histórico-artístico local, regional y europeo como legado común.</td>
+              <td><strong>6.1 / 6.2</strong> Identificar las características del arte románico y los restos medievales de Cáceres y Extremadura.</td>
+              <td>Explorador del templo románico (M5) y casos patrimoniales de Cáceres, Trujillo y Alburquerque.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- 3. GLOSARIO INTERACTIVO MEDIEVAL -->
+  <section id="glosario" class="surface-band" aria-labelledby="glosario-heading">
+    <div style="display:grid; gap:var(--space-sm); margin-bottom:var(--space-md);">
+      <span class="kicker">Herramienta de apoyo DUA · Vocabulario histórico</span>
+      <h2 id="glosario-heading" class="section-title">Glosario Interactivo del <em>Feudalismo</em></h2>
+      <p>Haz clic en cualquier palabra subrayada en verde dentro de los módulos para consultar su significado al instante, o explora el diccionario completo filtrando por categoría.</p>
+    </div>
+
+    <div class="glossary-controls" style="margin-bottom:var(--space-md);">
+      <div class="input-group">
+        <label class="input-label" for="glossary-search">Buscar término medieval</label>
+        <input class="text-input" type="search" id="glossary-search" placeholder="Ejemplo: vasallaje, barbecho, pantocrátor…" oninput="filterGlossary()">
+      </div>
+      <div class="tab-strip" role="group" aria-label="Filtrar glosario por tema">
+        <button type="button" class="chip-btn is-active" onclick="setGlossaryCat('todos', this)">Todos</button>
+        <button type="button" class="chip-btn" onclick="setGlossaryCat('sociedad', this)">Política y Sociedad</button>
+        <button type="button" class="chip-btn" onclick="setGlossaryCat('economia', this)">Economía y Feudo</button>
+        <button type="button" class="chip-btn" onclick="setGlossaryCat('iglesia', this)">Iglesia y Arte</button>
+        <button type="button" class="chip-btn" onclick="setGlossaryCat('cruzadas', this)">Cruzadas</button>
+      </div>
+    </div>
+
+    <div class="glossary-grid" id="glossary-grid"></div>
+  </section>
+
+  <!-- 4. MÓDULO 1: EL NACIMIENTO DEL FEUDALISMO -->
+  <article id="modulo-1" class="module-card" aria-labelledby="m1-title">
+    <header class="module-header">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="kicker">Módulo 01 · Siglos V al XI</span>
+        <h2 id="m1-title" class="section-title">El Nacimiento del <em>Feudalismo</em>: Inseguridad y Pactos de Lealtad</h2>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-complete-m1" onclick="toggleModuleComplete('m1')">
+        <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Completar módulo (+50 XP)
+      </button>
+    </header>
+
+    <div class="module-split">
+      <div>
+        <p>
+          La <strong>Edad Media</strong> abarca unos mil años de historia occidental, desde la caída del Imperio Romano de Occidente en el <strong>476</strong> hasta <strong>1453</strong> (caída de Constantinopla e imprenta de Gutenberg) o <strong>1492</strong> (llegada a América). Se divide en <strong>Alta Edad Media</strong> (siglos V–X) y <strong>Baja Edad Media</strong> (siglos XI–XV).
+        </p>
+        <p>
+          Tras el fin de Roma, distintos pueblos germanos (francos, visigodos, ostrogodos) crearon reinos que fusionaron su cultura con el derecho romano y el cristianismo. El intento más exitoso de reconstruir el viejo imperio fue el de <strong>Carlomagno</strong>, coronado emperador en el año <strong>800</strong>; sin embargo, tras su muerte, el Imperio Carolingio se dividió entre sus nietos.
+        </p>
+        <p>
+          Entre los siglos IX y X, Europa sufrió una nueva oleada de invasiones de <strong>vikingos, sarracenos y húngaros</strong>. Los reyes eran demasiado débiles para defender todo el territorio, así que cedieron tierras y poder a los nobles locales. Así surgió el <button type="button" class="glos-term" onclick="inspectTerm('feudalismo')">feudalismo</button>: una red de lazos personales llamada <button type="button" class="glos-term" onclick="inspectTerm('vasallaje')">vasallaje</button>, confirmada mediante dos ceremonias, el <button type="button" class="glos-term" onclick="inspectTerm('homenaje')">homenaje</button> y la <button type="button" class="glos-term" onclick="inspectTerm('investidura')">investidura</button>.
+        </p>
+      </div>
+
+      <div class="interactive-lab">
+        <span class="kicker">Esquema Interactivo · Cadena de Causalidad</span>
+        <div class="tab-strip" role="group" aria-label="Pasos del origen del feudalismo">
+          <button type="button" class="chip-btn is-active" onclick="showM1Step(0, this)">1. Ruptura (476–800)</button>
+          <button type="button" class="chip-btn" onclick="showM1Step(1, this)">2. Inseguridad (ss. IX–X)</button>
+          <button type="button" class="chip-btn" onclick="showM1Step(2, this)">3. Pacto de Vasallaje</button>
+        </div>
+        <div class="lab-detail-box" id="m1-lab-box"></div>
+      </div>
+    </div>
+
+    <div class="module-summary">
+      <span class="kicker">Resumen DUA · 3 ideas clave del Módulo 1</span>
+      <ul>
+        <li>La fragmentación del Imperio Carolingio y las invasiones de vikingos, húngaros y sarracenos generaron un clima de inseguridad en Europa occidental.</li>
+        <li>Al no poder proteger el territorio, los monarcas entregaron tierras (<strong>feudos</strong>) a condes, duques y marqueses a cambio de defensa militar.</li>
+        <li>En la ceremonia del <strong>homenaje</strong>, el vasallo juraba fidelidad, auxilio militar y consejo (<em>auxilium et consilium</em>); en la <strong>investidura</strong>, el señor le entregaba el feudo.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 5. MÓDULO 2: LA SOCIEDAD ESTAMENTAL -->
+  <article id="modulo-2" class="module-card" aria-labelledby="m2-title">
+    <header class="module-header">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="kicker">Módulo 02 · Grupos Sociales</span>
+        <h2 id="m2-title" class="section-title">La Sociedad <em>Estamental</em>: Privilegiados y No Privilegiados</h2>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-complete-m2" onclick="toggleModuleComplete('m2')">
+        <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Completar módulo (+50 XP)
+      </button>
+    </header>
+
+    <div class="module-split">
+      <div>
+        <p>
+          La sociedad medieval era profundamente desigual y estática: se dividía en tres grupos cerrados llamados <button type="button" class="glos-term" onclick="inspectTerm('estamento')">estamentos</button>, a los que se pertenecía por nacimiento (salvo en el clero). La religión justificaba este orden afirmando que la desigualdad en la Tierra sería compensada en la vida eterna.
+        </p>
+        <p>
+          En la cúspide se encontraba el <strong>rey</strong>, considerado inicialmente un <em>primus inter pares</em> («el primero entre iguales»), pues dependía del apoyo militar de sus nobles vasallos. Bajo el monarca se desplegaban dos columnas paralelas privilegiadas (no pagaban impuestos y tenían leyes propias): los <button type="button" class="glos-term" onclick="inspectTerm('bellatores')">bellatores</button> (la nobleza guerrera: duques, marqueses, condes, barones y caballeros) y los <button type="button" class="glos-term" onclick="inspectTerm('oratores')">oratores</button> (el clero: alto clero de origen noble y bajo clero de origen rural o artesanal).
+        </p>
+        <p>
+          En la base sostenían todo el sistema los <button type="button" class="glos-term" onclick="inspectTerm('laboratores')">laboratores</button>, alrededor del <strong>90 % de la población</strong>, formada casi íntegramente por campesinos libres y <button type="button" class="glos-term" onclick="inspectTerm('siervo')">siervos</button>. A diferencia del esclavo antiguo, el siervo era jurídicamente libre y no podía venderse separado de su tierra, pero tenía prohibido abandonar el feudo sin permiso del señor.
+        </p>
+      </div>
+
+      <div class="interactive-lab">
+        <span class="kicker">Pirámide Estamental Interactiva · Haz clic en cada nivel</span>
+        <div class="svg-stage">
+          <svg viewBox="0 0 420 270" role="img" aria-label="Pirámide de la sociedad estamental feudal">
+            <!-- Rey -->
+            <polygon id="pyr-rey" class="svg-hotspot svg-fill-brass svg-stroke-brass is-selected" stroke-width="2"
+              points="210,14 148,68 272,68" onclick="selectEstate('rey', this)" />
+            <text x="210" y="54" text-anchor="middle" font-size="13" class="svg-text-dark" pointer-events="none">REY</text>
+
+            <!-- Privilegiados: Nobleza y Clero -->
+            <polygon id="pyr-nobleza" class="svg-hotspot svg-fill-primary-soft svg-stroke-outline" stroke-width="1.5"
+              points="144,74 208,74 208,144 82,144" onclick="selectEstate('nobleza', this)" />
+            <text x="155" y="106" text-anchor="middle" font-size="11.5" class="svg-text-dark" pointer-events="none">NOBLEZA</text>
+            <text x="155" y="122" text-anchor="middle" font-size="10" class="svg-text-muted" pointer-events="none">(Bellatores)</text>
+
+            <polygon id="pyr-clero" class="svg-hotspot svg-fill-tertiary-soft svg-stroke-outline" stroke-width="1.5"
+              points="212,74 276,74 338,144 212,144" onclick="selectEstate('clero', this)" />
+            <text x="265" y="106" text-anchor="middle" font-size="11.5" class="svg-text-dark" pointer-events="none">CLERO</text>
+            <text x="265" y="122" text-anchor="middle" font-size="10" class="svg-text-muted" pointer-events="none">(Oratores)</text>
+
+            <!-- Base: Campesinado -->
+            <polygon id="pyr-campesinado" class="svg-hotspot svg-fill-plaster svg-stroke-outline" stroke-width="1.5"
+              points="78,150 342,150 398,236 22,236" onclick="selectEstate('campesinado', this)" />
+            <text x="210" y="188" text-anchor="middle" font-size="13" class="svg-text-dark" pointer-events="none">CAMPESINADO (~90 %)</text>
+            <text x="210" y="207" text-anchor="middle" font-size="11" class="svg-text-muted" pointer-events="none">Campesinos libres y siervos (Laboratores)</text>
+
+            <text x="210" y="258" text-anchor="middle" font-size="10.5" class="svg-text-muted">Pulsa un estamento para explorar privilegios y deberes</text>
+          </svg>
+        </div>
+        <div class="lab-detail-box" id="m2-lab-box"></div>
+      </div>
+    </div>
+
+    <div class="module-summary">
+      <span class="kicker">Resumen DUA · 3 ideas clave del Módulo 2</span>
+      <ul>
+        <li><strong>Privilegiados</strong> (nobleza y clero): poseían las tierras, no pagaban impuestos y ocupaban los cargos políticos y religiosos.</li>
+        <li><strong>No privilegiados</strong> (campesinado, 90 %): trabajaban la tierra y pagaban rentas e impuestos al señor y a la Iglesia.</li>
+        <li>Era una <strong>sociedad estática</strong>: cada persona nacía y moría dentro del mismo estamento, sin ascensor social (salvo excepciones en el clero).</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 6. MÓDULO 3: EL FEUDO Y LA VIDA CAMPESINA -->
+  <article id="modulo-3" class="module-card" aria-labelledby="m3-title">
+    <header class="module-header">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="kicker">Módulo 03 · Economía Señorial y Territorio</span>
+        <h2 id="m3-title" class="section-title">El <em>Feudo</em>, la Agricultura y los Castillos Extremeños</h2>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-complete-m3" onclick="toggleModuleComplete('m3')">
+        <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Completar módulo (+50 XP)
+      </button>
+    </header>
+
+    <div class="module-split">
+      <div>
+        <p>
+          Con la caída del comercio y la escasa circulación de moneda en la Alta Edad Media, la tierra se convirtió en la base económica. El <button type="button" class="glos-term" onclick="inspectTerm('feudo')">feudo</button> funcionaba como una unidad de <strong>autoconsumo</strong> donde el señor acaparaba las funciones del Estado: cobraba impuestos, dictaba leyes y administraba justicia en su señorío.
+        </p>
+        <p>
+          El centro defensivo era el <strong>castillo</strong> (o <em>burgo</em>), rodeado de tierras divididas en dos zonas: la <button type="button" class="glos-term" onclick="inspectTerm('reserva')">reserva señorial</button> (explotada directamente para el señor con trabajo obligatorio de los campesinos) y los <button type="button" class="glos-term" onclick="inspectTerm('manso')">mansos</button> (pequeñas parcelas entregadas a familias campesinas a cambio de parte de su cosecha). Completaban el paisaje la aldea, el molino, el horno y los bosques comunales.
+        </p>
+        <p>
+          La productividad agrícola era baja por las herramientas rudimentarias y el uso del <button type="button" class="glos-term" onclick="inspectTerm('barbecho')">barbecho</button> (dejar sin sembrar la mitad o un tercio de la tierra para que recuperara nutrientes). Las <strong>calamidades</strong> —malas cosechas, heladas, epidemias y guerras entre señores— provocaban frecuentes hambrunas. Más tarde, junto a los castillos crecieron barrios de artesanos y mercaderes en gremios: los <em>burgueses</em>.
+        </p>
+
+        <div class="extremadura-callout">
+          <span class="kicker">Ventana a Cáceres y Extremadura</span>
+          <p style="margin-bottom:0;">
+            En nuestra tierra, la Edad Media dejó una huella monumental única. El recinto amurallado de <strong>Cáceres</strong> —con la <strong>Torre de Bujaco</strong>, las murallas heredadas de época almohade y los palacios-fortaleza medievales de la nobleza cristiana— y castillos extremeños como los de <strong>Trujillo, Alburquerque, Medellín o Monfragüe</strong> muestran cómo la nobleza y las órdenes militares controlaron el territorio, protegieron las rutas ganaderas y organizaron la vida señorial.
+          </p>
+        </div>
+      </div>
+
+      <div class="interactive-lab">
+        <span class="kicker">Mapa Interactivo del Feudo + Simulador de Barbecho</span>
+        <div class="svg-stage">
+          <svg viewBox="0 0 440 245" role="img" aria-label="Plano esquemático de un feudo medieval">
+            <!-- Bosque comunal -->
+            <rect id="fief-bosque" class="svg-hotspot svg-fill-tertiary-soft svg-stroke-outline" stroke-width="1.5"
+              x="14" y="14" width="130" height="96" rx="8" onclick="selectFiefPart('bosque', this)" />
+            <text x="79" y="55" text-anchor="middle" font-size="11.5" class="svg-text-dark" pointer-events="none">BOSQUE Y PASTOS</text>
+            <text x="79" y="72" text-anchor="middle" font-size="10" class="svg-text-muted" pointer-events="none">(Tierras comunales)</text>
+
+            <!-- Castillo / Burgo -->
+            <rect id="fief-castillo" class="svg-hotspot svg-fill-primary-soft svg-stroke-outline is-selected" stroke-width="2"
+              x="156" y="14" width="128" height="96" rx="8" onclick="selectFiefPart('castillo', this)" />
+            <path d="M188,68 L188,40 L198,40 L198,48 L208,48 L208,40 L218,40 L218,48 L228,48 L228,40 L238,40 L238,48 L248,48 L248,40 L258,40 L258,68 Z"
+              class="svg-fill-primary" pointer-events="none" />
+            <text x="220" y="92" text-anchor="middle" font-size="11.5" class="svg-text-dark" pointer-events="none">CASTILLO (Burgo)</text>
+
+            <!-- Aldea y Molino -->
+            <rect id="fief-aldea" class="svg-hotspot svg-fill-brass svg-stroke-outline" stroke-width="1.5"
+              x="296" y="14" width="130" height="96" rx="8" onclick="selectFiefPart('aldea', this)" />
+            <text x="361" y="55" text-anchor="middle" font-size="11.5" class="svg-text-dark" pointer-events="none">ALDEA Y MOLINO</text>
+            <text x="361" y="72" text-anchor="middle" font-size="10" class="svg-text-muted" pointer-events="none">(Viviendas y talleres)</text>
+
+            <!-- Reserva señorial -->
+            <rect id="fief-reserva" class="svg-hotspot svg-fill-plaster svg-stroke-outline" stroke-width="1.5"
+              x="14" y="124" width="200" height="98" rx="8" onclick="selectFiefPart('reserva', this)" />
+            <text x="114" y="168" text-anchor="middle" font-size="12" class="svg-text-dark" pointer-events="none">RESERVA SEÑORIAL</text>
+            <text x="114" y="186" text-anchor="middle" font-size="10" class="svg-text-muted" pointer-events="none">Mejores tierras · Para el señor</text>
+
+            <!-- Mansos -->
+            <rect id="fief-mansos" class="svg-hotspot svg-fill-sand svg-stroke-outline" stroke-width="1.5"
+              x="226" y="124" width="200" height="98" rx="8" onclick="selectFiefPart('mansos', this)" />
+            <text x="326" y="168" text-anchor="middle" font-size="12" class="svg-text-dark" pointer-events="none">MANSOS CAMPESINOS</text>
+            <text x="326" y="186" text-anchor="middle" font-size="10" class="svg-text-muted" pointer-events="none">Parcelas cedidas · Pago de rentas</text>
+          </svg>
+        </div>
+        <div class="lab-detail-box" id="m3-lab-box"></div>
+
+        <div style="border-top:var(--warm-hairline); padding-top:var(--space-md); display:grid; gap:var(--space-sm);">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+            <span class="kicker">Simulador de Barbecho (Rotación bienal)</span>
+            <div class="tab-strip">
+              <button type="button" class="chip-btn is-active" id="btn-barbecho-1" onclick="setBarbechoYear(1)">Año 1</button>
+              <button type="button" class="chip-btn" id="btn-barbecho-2" onclick="setBarbechoYear(2)">Año 2</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:var(--space-sm);" id="barbecho-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="module-summary">
+      <span class="kicker">Resumen DUA · 3 ideas clave del Módulo 3</span>
+      <ul>
+        <li>La economía del feudo era rural y de <strong>autoconsumo</strong>: se producía lo justo para sobrevivir en la aldea.</li>
+        <li>Las tierras se repartían entre la <strong>reserva señorial</strong> (cuya cosecha era íntegra para el señor) y los <strong>mansos</strong> (trabajados por los campesinos a cambio de tributos).</li>
+        <li>El <strong>barbecho</strong> reducía a la mitad la tierra cultivada cada año, lo que hacía frecuentes las hambrunas cuando llegaban sequías o guerras.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 7. MÓDULO 4: LA IGLESIA Y LOS MONASTERIOS -->
+  <article id="modulo-4" class="module-card" aria-labelledby="m4-title">
+    <header class="module-header">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="kicker">Módulo 04 · Fe, Poder y Cultura</span>
+        <h2 id="m4-title" class="section-title">La Iglesia y los <em>Monasterios</em>: Islas de Civilización</h2>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-complete-m4" onclick="toggleModuleComplete('m4')">
+        <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Completar módulo (+50 XP)
+      </button>
+    </header>
+
+    <div class="module-split">
+      <div>
+        <p>
+          En una Europa políticamente fragmentada, la <strong>Iglesia cristiana</strong> era la institución más poderosa y unificadora. Aunque el <strong>Cisma de Oriente y Occidente (1054)</strong> dividió a los cristianos entre católicos (bajo el papa de Roma) y ortodoxos (en el Imperio Bizantino), la Iglesia occidental regulaba la vida diaria, combatía las creencias paganas y mantenía un enorme poder económico gracias a sus feudos y al cobro del <button type="button" class="glos-term" onclick="inspectTerm('diezmo')">diezmo</button> (la décima parte de todas las cosechas).
+        </p>
+        <p>
+          Frente a la violencia exterior, los <strong>monasterios</strong> funcionaron como verdaderas «islas de civilización». Siguiendo la reforma de San Benito y su regla <button type="button" class="glos-term" onclick="inspectTerm('ora_et_labora')"><em>ora et labora</em></button> («reza y trabaja»), los monjes y monjas impulsaron la economía rural mediante la roturación de bosques, los molinos, los huertos medicinales e incluso la elaboración de cerveza.
+        </p>
+        <p>
+          En una sociedad mayoritariamente analfabeta, su papel cultural fue insustituible: en el <button type="button" class="glos-term" onclick="inspectTerm('scriptorium')">scriptorium</button> (sala de copistas), los monjes salvaron, tradujeron y copiaron a mano con miniaturas los grandes manuscritos de la Antigüedad clásica. Siglos después, las ciudades verían nacer las primeras <strong>universidades</strong> (Bolonia, Oxford, Salamanca, París) y la filosofía <strong>escolástica</strong> de Santo Tomás de Aquino.
+        </p>
+      </div>
+
+      <div class="interactive-lab">
+        <span class="kicker">Anatomía de un Monasterio Benedictino</span>
+        <div class="tab-strip" role="group" aria-label="Dependencias del monasterio">
+          <button type="button" class="chip-btn is-active" onclick="showMonasteryPart('scriptorium', this)">Scriptorium</button>
+          <button type="button" class="chip-btn" onclick="showMonasteryPart('iglesia', this)">Iglesia y Claustro</button>
+          <button type="button" class="chip-btn" onclick="showMonasteryPart('huerta', this)">Huerta y Bodega</button>
+          <button type="button" class="chip-btn" onclick="showMonasteryPart('hospederia', this)">Hospedería y Diezmo</button>
+        </div>
+        <div class="lab-detail-box" id="m4-lab-box"></div>
+      </div>
+    </div>
+
+    <div class="module-summary">
+      <span class="kicker">Resumen DUA · 3 ideas clave del Módulo 4</span>
+      <ul>
+        <li>La Iglesia acumuló gran riqueza con sus propios señoríos y el cobro obligatorio del <strong>diezmo</strong> a los campesinos.</li>
+        <li>Los monasterios vivían según el lema benedictino <strong><em>ora et labora</em></strong>, combinando oración litúrgica con trabajo agrícola y artesanal.</li>
+        <li>En el <strong><em>scriptorium</em></strong> monástico se conservaron y copiaron los libros clásicos que hoy conocemos de Grecia y Roma.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 8. MÓDULO 5: EL ARTE ROMÁNICO -->
+  <article id="modulo-5" class="module-card" aria-labelledby="m5-title">
+    <header class="module-header">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="kicker">Módulo 05 · Patrimonio Europeo e Hispánico</span>
+        <h2 id="m5-title" class="section-title">El Arte <em>Románico</em>: La Biblia en Piedra y Pintura</h2>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-complete-m5" onclick="toggleModuleComplete('m5')">
+        <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Completar módulo (+50 XP)
+      </button>
+    </header>
+
+    <div class="module-split">
+      <div>
+        <p>
+          Entre los siglos <strong>XI, XII y parte del XIII</strong> nació el <strong>Románico</strong>, el primer estilo artístico internacional europeo, difundido por las órdenes monásticas y las grandes rutas de peregrinación (especialmente en Francia, Italia y España). Heredero de la tradición constructiva romana, buscaba crear templos sólidos que invitasen al recogimiento espiritual.
+        </p>
+        <p>
+          En arquitectura, los edificios románicos presentaban <button type="button" class="glos-term" onclick="inspectTerm('planta_cruz')">planta de cruz latina</button> (una nave larga cortada por un transepto y rematada en ábsides semicirculares), muros gruesos reforzados con contrafuertes y pocas ventanas, arcos de medio punto y cubiertas abovedadas de piedra mediante la <button type="button" class="glos-term" onclick="inspectTerm('boveda_canon')">bóveda de cañón</button>.
+        </p>
+        <p>
+          La <strong>pintura al fresco</strong> y la <strong>escultura</strong> cumplían una función esencialmente <strong>didáctica</strong>: enseñar las historias sagradas a fieles que no sabían leer. En las portadas se esculpía el Juicio Final y, en la bóveda del ábside, reinaba la imagen frontal e hierática del <button type="button" class="glos-term" onclick="inspectTerm('pantocrator')">Pantocrátor</button> (como en San Clemente de Taüll o los frescos de San Isidoro de León). También brillaron piezas de marfil y talla como el Crucifijo de don Fernando y doña Sancha o el famoso Tapiz de Bayeux (58 escenas bordadas).
+        </p>
+      </div>
+
+      <div class="interactive-lab">
+        <span class="kicker">Explorador Románico · Pulsa planta y elementos</span>
+        <div class="svg-stage">
+          <svg viewBox="0 0 440 230" role="img" aria-label="Esquema de planta de cruz latina y bóveda románica">
+            <!-- Planta de cruz latina (izquierda) -->
+            <text x="115" y="20" text-anchor="middle" font-size="11" class="svg-text-muted">PLANTA DE CRUZ LATINA</text>
+            <!-- Nave principal -->
+            <rect id="rom-nave" class="svg-hotspot svg-fill-sand svg-stroke-ink is-selected" stroke-width="2"
+              x="85" y="68" width="60" height="135" onclick="selectRomanesque('nave', this)" />
+            <!-- Transepto -->
+            <rect id="rom-transepto" class="svg-hotspot svg-fill-brass svg-stroke-ink" stroke-width="2"
+              x="35" y="72" width="160" height="44" onclick="selectRomanesque('transepto', this)" />
+            <!-- Ábside -->
+            <path id="rom-abside" class="svg-hotspot svg-fill-primary-soft svg-stroke-ink" stroke-width="2"
+              d="M85,72 A30,30 0 0,1 145,72 Z" onclick="selectRomanesque('abside', this)" />
+            <text x="115" y="61" text-anchor="middle" font-size="9.5" class="svg-text-dark" pointer-events="none">Ábside</text>
+            <text x="115" y="98" text-anchor="middle" font-size="10" class="svg-text-dark" pointer-events="none">Transepto</text>
+            <text x="115" y="160" text-anchor="middle" font-size="10" class="svg-text-dark" pointer-events="none">Nave</text>
+
+            <!-- Alzado bóveda de cañón y contrafuertes (derecha) -->
+            <text x="330" y="20" text-anchor="middle" font-size="11" class="svg-text-muted">CORTE DE BÓVEDA Y MURO</text>
+            <!-- Bóveda de cañón -->
+            <path id="rom-boveda" class="svg-hotspot svg-fill-tertiary-soft svg-stroke-ink" stroke-width="2"
+              d="M270,108 A60,55 0 0,1 390,108 L374,108 A44,39 0 0,0 286,108 Z" onclick="selectRomanesque('boveda', this)" />
+            <!-- Muros y contrafuertes -->
+            <rect id="rom-muro" class="svg-hotspot svg-fill-plaster svg-stroke-ink" stroke-width="2"
+              x="252" y="108" width="34" height="95" onclick="selectRomanesque('muro', this)" />
+            <rect class="svg-fill-plaster svg-stroke-ink" stroke-width="2"
+              x="374" y="108" width="34" height="95" onclick="selectRomanesque('muro', this)" />
+            <!-- Arco de medio punto interior -->
+            <path d="M294,203 L294,142 A36,34 0 0,1 366,142 L366,203" fill="none" class="svg-stroke-brass" stroke-width="2.5" pointer-events="none" />
+            <text x="330" y="80" text-anchor="middle" font-size="9.5" class="svg-text-dark" pointer-events="none">Bóveda de cañón</text>
+            <text x="269" y="158" text-anchor="middle" font-size="8.5" class="svg-text-dark" pointer-events="none">Muro</text>
+            <text x="330" y="176" text-anchor="middle" font-size="9" class="svg-text-muted" pointer-events="none">Arco medio punto</text>
+          </svg>
+        </div>
+        <div class="lab-detail-box" id="m5-lab-box"></div>
+      </div>
+    </div>
+
+    <div class="module-summary">
+      <span class="kicker">Resumen DUA · 3 ideas clave del Módulo 5</span>
+      <ul>
+        <li>El Románico (ss. XI–XIII) se expandió por Europa gracias a los monasterios y las peregrinaciones.</li>
+        <li>Su arquitectura emplea <strong>planta de cruz latina</strong>, <strong>arco de medio punto</strong>, <strong>bóveda de cañón</strong> y muros gruesos con escasas ventanas.</li>
+        <li>La pintura al fresco (como el <strong>Pantocrátor</strong>) y la escultura servían para enseñar la fe cristiana a una población analfabeta.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 9. MÓDULO 6: LAS CRUZADAS -->
+  <article id="modulo-6" class="module-card" aria-labelledby="m6-title">
+    <header class="module-header">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="kicker">Módulo 06 · Expansión y Contacto Oriente–Occidente</span>
+        <h2 id="m6-title" class="section-title">Las <em>Cruzadas</em>: Causas, Expediciones y Consecuencias</h2>
+      </div>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-complete-m6" onclick="toggleModuleComplete('m6')">
+        <i data-lucide="check-circle" style="width:16px;height:16px;" aria-hidden="true"></i>
+        Completar módulo (+50 XP)
+      </button>
+    </header>
+
+    <div class="module-split">
+      <div>
+        <p>
+          Las <button type="button" class="glos-term" onclick="inspectTerm('cruzada')">Cruzadas</button> fueron ocho expediciones militares promovidas por el papado entre finales del siglo XI y el XIII con el objetivo declarado de recuperar Tierra Santa (Jerusalén) del control musulmán.
+        </p>
+        <p>
+          <strong>¿Por qué estallaron?</strong> En el siglo XI, los <strong>turcos selyúcidas</strong> derrotaron al Imperio Bizantino en la batalla de <strong>Manzikert (1071)</strong> y pasaron a controlar Jerusalén, dificultando la llegada de peregrinos cristianos. Ante la petición de ayuda del emperador bizantino Alejo I, el papa <strong>Urbano II</strong> proclamó la Primera Cruzada en el <strong>Concilio de Clermont (1095)</strong> al grito de <em>«Deus vult»</em> («Dios lo quiere»). También influyeron intereses comerciales de Venecia y Pisa, el deseo del papa de reforzar su autoridad sobre Oriente y la búsqueda de tierras por parte de hijos de nobles sin herencia.
+        </p>
+        <p>
+          Sus <strong>consecuencias</strong> transformaron Europa: se consolidó la autoridad del papado, nacieron <strong>órdenes militares</strong> como los Templarios (y en la Península Ibérica y Extremadura las órdenes de Alcántara y Santiago en el marco de la Reconquista) y se reactivaron las rutas comerciales entre Oriente y Occidente, impulsando el crecimiento de ciudades mercantiles como Venecia.
+        </p>
+      </div>
+
+      <div class="interactive-lab">
+        <span class="kicker">Línea Temporal Interactiva (1071 – 1272)</span>
+        <div class="tab-strip" role="group" aria-label="Hitos de las Cruzadas">
+          <button type="button" class="chip-btn is-active" onclick="showCrusadeStep(0, this)">1071–1095 Causas</button>
+          <button type="button" class="chip-btn" onclick="showCrusadeStep(1, this)">1096–1099 1.ª Cruzada</button>
+          <button type="button" class="chip-btn" onclick="showCrusadeStep(2, this)">1187–1192 3.ª Cruzada</button>
+          <button type="button" class="chip-btn" onclick="showCrusadeStep(3, this)">1204 4.ª Cruzada</button>
+          <button type="button" class="chip-btn" onclick="showCrusadeStep(4, this)">S. XIII Final y Eco</button>
+        </div>
+        <div class="lab-detail-box" id="m6-lab-box"></div>
+      </div>
+    </div>
+
+    <div class="module-summary">
+      <span class="kicker">Resumen DUA · 3 ideas clave del Módulo 6</span>
+      <ul>
+        <li>Combinaron motivaciones religiosas (recuperar Jerusalén y proteger peregrinos) con intereses políticos del papado y económicos de las ciudades italianas.</li>
+        <li>Solo la <strong>Primera Cruzada (1099)</strong> logró conquistar Jerusalén; figuras clave posteriores fueron <strong>Saladino</strong> y <strong>Ricardo Corazón de León</strong> (3.ª Cruzada), y la 4.ª Cruzada terminó saqueando Constantinopla (1204).</li>
+        <li>A largo plazo, reactivaron el <strong>comercio mediterráneo</strong> y fortalecieron el papel de las <strong>órdenes militares</strong> (también presentes en la Extremadura medieval).</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- 10. ZONA DE PRÁCTICA E INTERACCIÓN (DUA ACCIÓN Y EXPRESIÓN) -->
+  <section id="practica" class="surface-band" aria-labelledby="practica-heading">
+    <div style="display:grid; gap:var(--space-sm); margin-bottom:var(--space-lg);">
+      <span class="kicker">Principio DUA · Múltiples formas de acción y expresión</span>
+      <h2 id="practica-heading" class="section-title">Zona de Práctica e <em>Interacción</em></h2>
+      <p>Pon a prueba tus habilidades de escudero o dama con tres retos distintos: asociación de conceptos, análisis visual de patrimonio y dilemas históricos.</p>
+    </div>
+
+    <div class="practice-grid">
+      <!-- Práctica A: Asociación de conceptos -->
+      <div class="panel-card" style="display:grid; gap:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <span class="kicker">Reto Práctico A · Asociación</span>
+            <h3 class="subhead">Une cada concepto medieval con su definición exacta</h3>
+          </div>
+          <span class="badge-emerald" id="match-score-badge">0 / 5 emparejados</span>
+        </div>
+        <p style="margin-bottom:0;">Pulsa primero un término de la columna izquierda y después su significado correspondiente en la derecha.</p>
+        <div class="matching-board">
+          <div class="match-column" id="match-terms-col"></div>
+          <div class="match-column" id="match-defs-col"></div>
+        </div>
+        <div id="match-feedback" class="feedback-box" aria-live="polite"></div>
+      </div>
+
+      <!-- Práctica B: Análisis Visual de Castillos y Monasterios -->
+      <div class="panel-card" style="display:grid; gap:var(--space-md);">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:var(--space-sm);">
+          <div>
+            <span class="kicker">Reto Práctico B · Análisis Visual</span>
+            <h3 class="subhead">Inspector de Castillos, Feudos y Templos Románicos</h3>
+          </div>
+          <span class="badge-terracotta" id="visual-score-badge">0 / 4 pistas resueltas</span>
+        </div>
+        <p style="margin-bottom:0;">Observa la estructura histórica descrita en cada ficha visual y selecciona el elemento arquitectónico o económico correcto.</p>
+        <div id="visual-challenges-list" style="display:grid; gap:var(--space-md);"></div>
+      </div>
+
+      <!-- Práctica C: Dilemas Históricos -->
+      <div class="panel-card" style="display:grid; gap:var(--space-md);">
+        <div>
+          <span class="kicker">Reto Práctico C · Empatía Histórica</span>
+          <h3 class="subhead">Dilemas Históricos en la Europa Feudal y Extremadura</h3>
+        </div>
+        <p style="margin-bottom:0;">Ponte en la piel de tres habitantes de la Edad Media. Elige qué decisión tomarías y descubre las consecuencias reales según las normas feudales.</p>
+        <div class="dilemma-cards" id="dilemma-cards"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. AUTOEVALUACIÓN INTERACTIVA CON RETROALIMENTACIÓN INMEDIATA -->
+  <section id="autoevaluacion" class="module-card" aria-labelledby="quiz-heading">
+    <header class="module-header">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="kicker">Evaluación Formativa · Retroalimentación Inmediata</span>
+        <h2 id="quiz-heading" class="section-title">Autoevaluación del <em>Caballero y la Dama</em></h2>
+      </div>
+      <div style="display:flex; align-items:center; gap:var(--space-sm); flex-wrap:wrap;">
+        <span class="badge-emerald" id="quiz-live-score">0 / 8 aciertos</span>
+        <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-quiz" onclick="resetQuiz(this)">Repetir test</button>
+      </div>
+    </header>
+    <p>Al elegir una opción recibirás de inmediato una explicación detallada de por qué es correcta o de cómo corregir el error. Cada acierto suma <strong>+25 XP</strong> a tu rango.</p>
+    <div class="quiz-list" id="quiz-list"></div>
+  </section>
+
+  <!-- 12. RETO FINAL DE REFLEXIÓN HISTÓRICA -->
+  <section id="reto-final" class="surface-band" aria-labelledby="reto-heading">
+    <div style="display:grid; gap:var(--space-sm); margin-bottom:var(--space-md);">
+      <span class="kicker">Cierre Competencial · Criterios CE.5 y CE.6 (Decreto 110/2022)</span>
+      <h2 id="reto-heading" class="section-title">Reto Final de <em>Reflexión Histórica</em></h2>
+      <p>
+        Imagina que eres cronista en la Cáceres actual y guías a un viajero llegado del siglo XII por el casco antiguo (la Torre de Bujaco, las murallas y los palacios medievales). Escribe una breve reflexión comparando <strong>cómo ha cambiado la desigualdad estamental hacia nuestros derechos ciudadanos actuales</strong> y <strong>por qué es importante conservar el patrimonio medieval extremeño</strong>.
+      </p>
+    </div>
+
+    <div class="panel-card" style="display:grid; gap:var(--space-md);">
+      <div style="display:grid; gap:var(--space-xs);">
+        <span class="input-label">Apoyo DUA · Inicios de frase opcionales (pulsa para añadir a tu texto)</span>
+        <div class="scaffold-chips">
+          <button type="button" class="chip-btn" onclick="insertStarter('En la sociedad estamental feudal, las personas no eran iguales ante la ley porque... ')">1. Desigualdad estamental</button>
+          <button type="button" class="chip-btn" onclick="insertStarter('En cambio, en la actualidad todos los ciudadanos tenemos derechos y deberes iguales, aunque... ')">2. Comparación actual</button>
+          <button type="button" class="chip-btn" onclick="insertStarter('Conservar murallas y monumentos medievales de Cáceres y Extremadura es clave porque... ')">3. Valor del patrimonio</button>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" for="final-reflection-text">Tu crónica de reflexión histórica (se guarda automáticamente)</label>
+        <textarea class="text-area" id="final-reflection-text" placeholder="Redacta aquí tu reflexión conectando feudalismo, igualdad ciudadana y patrimonio de Cáceres y Extremadura…" oninput="onReflectionInput(this.value)"></textarea>
+      </div>
+
+      <div class="checklist-grid">
+        <span class="input-label">Autochequeo de calidad (Criterios de evaluación)</span>
+        <label class="check-row">
+          <input type="checkbox" id="chk-crit-1" onchange="toggleReflectionCheck(1, this.checked)">
+          <span>He utilizado al menos dos conceptos históricos clave (p. ej. estamento, vasallaje, feudo, siervo).</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="chk-crit-2" onchange="toggleReflectionCheck(2, this.checked)">
+          <span>He comparado los privilegios feudales con la igualdad de derechos en la sociedad actual.</span>
+        </label>
+        <label class="check-row">
+          <input type="checkbox" id="chk-crit-3" onchange="toggleReflectionCheck(3, this.checked)">
+          <span>He justificado el cuidado del patrimonio medieval de Cáceres o Extremadura.</span>
+        </label>
+      </div>
+
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--space-md);">
+        <span id="reflection-status" style="font-size:0.9rem; font-weight:600; color:var(--tertiary);">Escribe al menos 60 caracteres para completar el Reto Final (+100 XP).</span>
+        <div style="display:flex; gap:var(--space-sm); flex-wrap:wrap;">
+          <button type="button" class="btn btn-primary" onclick="claimFinalChallenge()">
+            <i data-lucide="award" style="width:18px;height:18px;" aria-hidden="true"></i>
+            Validar Reto Final
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="exportStudentWork()">
+            <i data-lucide="file-text" style="width:18px;height:18px;" aria-hidden="true"></i>
+            Descargar Resumen (.txt)
+          </button>
+        </div>
+      </div>
+      <div id="final-feedback" class="feedback-box" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- FUENTES -->
+  <footer class="sources-footer">
+    <strong>Fuentes históricas y marco curricular de referencia:</strong>
+    <span>
+      Contenidos elaborados a partir de los recursos divulgativos «Edad Media en 10 minutos» y «Las Cruzadas en 14 minutos» (Academia Play), «La feudalización de Europa», «El Románico (1) - Introducción» y «Románico, Pintura y decoración» (ArteHistoria), y alineados con el currículo oficial de Geografía e Historia de 2.º de ESO recogido en el Decreto 110/2022 de la Comunidad Autónoma de Extremadura.
+    </span>
+  </footer>
+
+</main>
+
+<!-- Floating Term Inspector (adjacent accessible definition card) -->
+<aside id="term-inspector" class="term-inspector" role="dialog" aria-labelledby="inspector-term-title" aria-live="polite">
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:var(--space-sm);">
+    <span class="badge-emerald" id="inspector-cat">Glosario</span>
+    <button type="button" class="btn btn-secondary btn-sm" style="min-height:36px; padding:4px 10px;" onclick="closeInspector()" aria-label="Cerrar definición">Cerrar</button>
+  </div>
+  <h3 class="subhead" id="inspector-term-title" style="margin-top:var(--space-xs);">Término</h3>
+  <p id="inspector-term-def" style="margin-bottom:0; font-size:0.95rem;"></p>
+</aside>
+
+<api-shim></api-shim>
+
+<script>
+/* =========================================================
+   DATOS HISTÓRICOS (Uso de backticks para seguridad sintáctica)
+   ========================================================= */
+const GLOSSARY_DATA = [
+  { id: `feudalismo`, term: `Feudalismo`, cat: `sociedad`, def: `Sistema político, económico y social predominante en Europa occidental entre los siglos IX y XIII, basado en la descentralización del poder y los lazos personales de vasallaje.` },
+  { id: `vasallaje`, term: `Vasallaje`, cat: `sociedad`, def: `Pacto de fidelidad mutua entre dos hombres libres: un vasallo juraba ayuda militar y consejo político (auxilium et consilium) a un señor superior a cambio de protección y un feudo.` },
+  { id: `homenaje`, term: `Homenaje`, cat: `sociedad`, def: `Primera ceremonia del vasallaje: el vasallo se arrodillaba ante el señor, juntaba sus manos entre las de este y le juraba fidelidad y auxilio militar.` },
+  { id: `investidura`, term: `Investidura`, cat: `sociedad`, def: `Segunda ceremonia del vasallaje: el señor entregaba simbólicamente al vasallo un objeto (un puñado de tierra, una rama o un anillo) que representaba la concesión del feudo.` },
+  { id: `estamento`, term: `Estamento`, cat: `sociedad`, def: `Grupo social cerrado al que se pertenecía por nacimiento. La sociedad medieval se dividía en nobleza, clero (privilegiados) y campesinado o tercer estado (no privilegiados).` },
+  { id: `bellatores`, term: `Bellatores`, cat: `sociedad`, def: `Expresión latina que designaba a «los que luchan»: la alta y baja nobleza encargada de la defensa armada de la sociedad.` },
+  { id: `oratores`, term: `Oratores`, cat: `iglesia`, def: `Expresión latina para «los que rezan»: el clero secular y regular (monjes), encargado de la salvación espiritual y la cultura.` },
+  { id: `laboratores`, term: `Laboratores`, cat: `economia`, def: `«Los que trabajan»: el 90 % de la población, principalmente campesinos libres y siervos que sostenían con su trabajo y tributos a los otros estamentos.` },
+  { id: `siervo`, term: `Siervo`, cat: `sociedad`, def: `Campesino adscrito a la tierra de un feudo. Jurídicamente era libre (no podía venderse por separado de la tierra como un esclavo), pero no podía abandonar el feudo sin permiso señorial.` },
+  { id: `feudo`, term: `Feudo`, cat: `economia`, def: `Gran extensión de tierra y sus habitantes que un rey o noble entregaba a un vasallo, quien gobernaba, legislaba, cobraba impuestos y administraba justicia en él.` },
+  { id: `reserva`, term: `Reserva señorial`, cat: `economia`, def: `Las mejores tierras del feudo explotadas directamente para el señor, trabajadas por los campesinos mediante días de trabajo obligatorio.` },
+  { id: `manso`, term: `Manso`, cat: `economia`, def: `Parcela de tierra que el señor cedía a una familia campesina para su sustento a cambio de entregar parte de la cosecha y prestar servicios gratuitos.` },
+  { id: `barbecho`, term: `Barbecho`, cat: `economia`, def: `Técnica agrícola consistente en dejar descansar una parte de la tierra cultivable durante uno o dos años para que recupere su fertilidad.` },
+  { id: `ora_et_labora`, term: `Ora et labora`, cat: `iglesia`, def: `Lema de la orden benedictina («Reza y trabaja») que organizaba la jornada de los monjes entre la oración litúrgica y el trabajo manual e intelectual.` },
+  { id: `diezmo`, term: `Diezmo`, cat: `iglesia`, def: `Impuesto obligatorio que los campesinos debían entregar a la Iglesia equivalente a la décima parte (10 %) de sus cosechas y ganado.` },
+  { id: `scriptorium`, term: `Scriptorium`, cat: `iglesia`, def: `Sala del monasterio donde los monjes copistas transcribían a mano e ilustraban con miniaturas los códices y textos de la Antigüedad clásica.` },
+  { id: `planta_cruz`, term: `Planta de cruz latina`, cat: `iglesia`, def: `Diseño habitual de las iglesias románicas: un brazo largo (nave central y laterales) cruzado por otro más corto (transepto) que simboliza la cruz de Cristo.` },
+  { id: `boveda_canon`, term: `Bóveda de cañón`, cat: `iglesia`, def: `Cubierta de piedra semicilíndrica formada por la prolongación de un arco de medio punto; exigía muros muy gruesos y contrafuertes para soportar su enorme peso.` },
+  { id: `pantocrator`, term: `Pantocrátor`, cat: `iglesia`, def: `Representación románica de Cristo en majestad dentro de una mandorla, bendiciendo con la mano derecha y sosteniendo los Evangelios con el lema «Ego sum lux mundi».` },
+  { id: `cruzada`, term: `Cruzada`, cat: `cruzadas`, def: `Expedición militar impulsada por el papado entre los siglos XI y XIII para recuperar Tierra Santa (Jerusalén) y las rutas de peregrinación cristiana.` }
+];
+
+const M1_STEPS = [
+  {
+    title: `1. De la caída de Roma (476) al Imperio Carolingio (800)`,
+    body: `Tras desaparecer el Imperio Romano de Occidente en el 476, Europa quedó fragmentada en reinos germánicos. En el año 800, el rey franco Carlomagno reconstruyó un gran imperio occidental, pero al morir se dividió entre sus nietos y los reyes perdieron fuerza frente a condes y marqueses.`
+  },
+  {
+    title: `2. Las segundas invasiones (siglos IX y X)`,
+    body: `Oleadas de vikingos por el norte, sarracenos por el Mediterráneo y húngaros por el este sembraron el terror. Al no existir un ejército centralizado rápido, los monarcas cedieron tierras y capacidad militar a la nobleza para que protegiera cada comarca.`
+  },
+  {
+    title: `3. El pacto de vasallaje: Homenaje e Investidura`,
+    body: `Para asegurar la lealtad de los nobles, se sellaba un contrato personal: en el homenaje, el vasallo juraba fidelidad, auxilio militar y consejo (auxilium et consilium). En la investidura, el señor le entregaba un feudo. Así nació una cadena piramidal de lealtades.`
+  }
+];
+
+const M2_ESTATES = {
+  rey: {
+    title: `El Rey (Cúspide feudal)`,
+    desc: `En la Alta Edad Media era un «primus inter pares» (primero entre iguales). Tenía autoridad simbólica como señor supremo del reino, pero dependía de las tropas que aportaban sus grandes vasallos (duques y condes) para ir a la guerra.`
+  },
+  nobleza: {
+    title: `La Nobleza (Bellatores — «Los que luchan»)`,
+    desc: `Estamento privilegiado exento de impuestos. La alta nobleza (duques, marqueses, condes) poseía grandes feudos y administraba justicia; la baja nobleza (barones y caballeros) formaba la caballería armada que servía a señores superiores.`
+  },
+  clero: {
+    title: `El Clero (Oratores — «Los que rezan»)`,
+    desc: `Estamento privilegiado con leyes e ingresos propios (diezmos y señoríos). El alto clero (obispos, abades) procedía de familias nobles; el bajo clero (párrocos rurales y monjes humildes) vivía de forma más modesta junto al pueblo.`
+  },
+  campesinado: {
+    title: `El Campesinado (Laboratores — ~90 % de la población)`,
+    desc: `Único grupo que trabajaba la tierra y pagaba tributos. Incluía campesinos libres (dueños de pequeñas parcelas) y siervos (adscritos al feudo sin poder abandonarlo). Su duro trabajo sostenía la pirámide feudal.`
+  }
+};
+
+const M3_FIEF = {
+  castillo: {
+    title: `El Castillo o Burgo`,
+    desc: `Fortaleza situada en lo alto para vigilar el territorio y refugiar a los aldeanos en caso de ataque. Desde aquí el señor legislaba, cobraba impuestos y juzgaba. En Extremadura, torres y castillos como los de Cáceres, Trujillo o Alburquerque cumplían este papel defensivo.`
+  },
+  reserva: {
+    title: `La Reserva Señorial`,
+    desc: `Eran las tierras más fértiles del feudo, reservadas exclusivamente para el señor. Los campesinos tenían la obligación de trabajarlas gratis varios días al año (sernas o corveas) y toda la cosecha iba a los graneros del castillo.`
+  },
+  mansos: {
+    title: `Los Mansos Campesinos`,
+    desc: `Pequeñas parcelas cedidas por el señor a cada familia campesina para alimentarse. A cambio, debían entregar parte de su cosecha, gallinas o dinero, además de pagar por usar el molino, el horno o el puente del señor.`
+  },
+  aldea: {
+    title: `La Aldea, el Molino y el Horno`,
+    desc: `Viviendas sencillas de adobe, madera y paja agrupadas junto a la parroquia. El uso del molino de grano o del horno de pan pertenecía al monopolio del señor, que cobraba tasas en harina o pan por utilizarlos.`
+  },
+  bosque: {
+    title: `Bosques y Tierras Comunales`,
+    desc: `Zonas de monte, pastos y bosque aprovechadas para recoger leña, frutos o alimentar al ganado (como la dehesa tradicional en tierras extremeñas), aunque la caza mayor solía estar reservada al señor noble.`
+  }
+};
+
+const M4_MONASTERY = {
+  scriptorium: {
+    title: `El Scriptorium (Taller de copistas)`,
+    desc: `Sala iluminada donde los monjes copiaban a mano pergaminos religiosos y textos griegos y romanos de filosofía, medicina o historia. Gracias a su labor meticulosa y sus miniaturas se salvó gran parte del saber de la Antigüedad.`
+  },
+  iglesia: {
+    title: `Iglesia y Claustro`,
+    desc: `Corazón espiritual del monasterio. El claustro era un patio cuadrado rodeado de arcos donde los monjes paseaban en silencio, meditaban y organizaban su jornada siguiendo las ocho horas canónicas del «ora et labora».`
+  },
+  huerta: {
+    title: `Huerta, Botica y Bodega`,
+    desc: `Los monasterios funcionaban como unidades autosuficientes: cultivaban hortalizas, roturaban bosques cercanos, elaboraban remedios con plantas medicinales y perfeccionaron técnicas como la fabricación de cerveza y queso.`
+  },
+  hospederia: {
+    title: `Hospedería y Almacén del Diezmo`,
+    desc: `Acogía a peregrinos, viajeros y pobres en un mundo sin posadas seguras. En los graneros anexos se almacenaba el diezmo (10 % de las cosechas entregado por los campesinos de la parroquia), base de la riqueza eclesiástica.`
+  }
+};
+
+const M5_ROMANESQUE = {
+  nave: {
+    title: `Planta de Cruz Latina (Naves)`,
+    desc: `El templo se organiza en una nave central amplia y a menudo naves laterales separadas por pilares. Su forma recuerda la cruz de Cristo y guía la vista del fiel desde la entrada hasta el altar iluminado por velas.`
+  },
+  transepto: {
+    title: `Transepto (Brazo transversal)`,
+    desc: `Nave perpendicular que cruza la nave principal formando la cruz latina. En el punto de cruce (crucero) solía elevarse una torre o cimborrio.`
+  },
+  abside: {
+    title: `Ábside semicircular y Pantocrátor`,
+    desc: `Cabecera semicircular orientada al este. Su bóveda se pintaba al fresco o al temple con el Pantocrátor (Cristo en majestad dentro de la mandorla rodeado por los cuatro evangelistas), como el famoso ejemplo de San Clemente de Taüll.`
+  },
+  boveda: {
+    title: `Bóveda de cañón y Arco de medio punto`,
+    desc: `La piedra sustituyó a los techos planos de madera para evitar incendios. Se empleaba la bóveda de cañón (forma semicilíndrica continua) sostenida por arcos de medio punto (semicirculares), lo que generaba un enorme peso lateral.`
+  },
+  muro: {
+    title: `Muros gruesos, contrafuertes y poca luz`,
+    desc: `Para que las paredes no se abrieran bajo el peso de la bóveda de piedra, los muros eran muy gruesos, reforzados por contrafuertes exteriores y con ventanas pequeñas y abocinadas. Esto creaba interiores oscuros que invitaban al recogimiento.`
+  }
+};
+
+const M6_CRUSADES = [
+  {
+    title: `1071–1095 · Las Causas: Manzikert y Clermont`,
+    desc: `Los turcos selyúcidas derrotaron al Imperio Bizantino en Manzikert (1071) y ocuparon Jerusalén, dificultando las peregrinaciones cristianas. En 1095, en el Concilio de Clermont, el papa Urbano II llamó a la guerra santa con el lema «Deus vult», prometiendo el perdón de los pecados.`
+  },
+  {
+    title: `1096–1099 · La Primera Cruzada (Victoria cristiana)`,
+    desc: `Tras el trágico fracaso de la «cruzada de los pobres» de Pedro el Ermitaño, los ejércitos de príncipes franceses y normandos avanzaron por Anatolia y conquistaron Jerusalén en 1099, creando pequeños estados cruzados bajo Godofredo de Bouillon.`
+  },
+  {
+    title: `1187–1192 · La Tercera Cruzada: Saladino y Ricardo`,
+    desc: `En 1187, el sultán Saladino recuperó Jerusalén tras vencer en Hattin. Acudieron reyes europeos como Felipe II de Francia, Federico Barbarroja (ahogado en el camino) y Ricardo Corazón de León. En 1192, el Tratado de Ramla dejó Jerusalén en manos musulmanas pero abierta a peregrinos cristianos.`
+  },
+  {
+    title: `1202–1204 · La Cuarta Cruzada («Cruzada torcida»)`,
+    desc: `Convocada por Inocencio III para liberar Tierra Santa, los cruzados no pudieron pagar los barcos a Venecia y, desviados por intereses políticos y comerciales, terminaron conquistando y saqueando la ciudad cristiana de Constantinopla en 1204.`
+  },
+  {
+    title: `Siglo XIII · Últimas Cruzadas y Huella en Extremadura`,
+    desc: `Entre la 5.ª y la 8.ª Cruzada (con fracasos en Egipto y Túnez de Luis IX de Francia) se perdieron los últimos enclaves cristianos en Oriente. Como consecuencias duraderas destacan el auge comercial de Venecia y Pisa, el poder papal y las órdenes militares (Templarios), clave también en la Reconquista de Extremadura (Órdenes de Alcántara y Santiago).`
+  }
+];
+
+const MATCH_PAIRS = [
+  { id: `p1`, term: `Vasallaje`, def: `Pacto militar y político entre un señor y un vasallo mediante homenaje e investidura.` },
+  { id: `p2`, term: `Reserva señorial`, def: `Tierras más fértiles del feudo cuya cosecha pertenecía íntegramente al señor.` },
+  { id: `p3`, term: `Barbecho`, def: `Dejar descansar la tierra sin cultivar durante un año para recuperar fertilidad.` },
+  { id: `p4`, term: `Scriptorium`, def: `Taller monástico donde se copiaban a mano manuscritos clásicos y religiosos.` },
+  { id: `p5`, term: `Pantocrátor`, def: `Pintura románica de Cristo en majestad dentro de una mandorla en el ábside.` }
+];
+
+const VISUAL_CHALLENGES = [
+  {
+    id: `v1`,
+    prompt: `Observas una iglesia medieval en ruta de peregrinación: sus muros son muy gruesos, casi sin ventanas, tiene pilares robustos exteriores y una cubierta semicircular de piedra continua.`,
+    options: [`Planta de cruz griega y arbotantes`, `Bóveda de cañón y contrafuertes románicos`, `Cúpula metálica y vidrieras góticas`],
+    correct: 1,
+    explain: `Correcto: el peso de la bóveda de cañón románica obligaba a construir muros gruesos con contrafuertes y pocas ventanas, creando un interior oscuro para el recogimiento.`
+  },
+  {
+    id: `v2`,
+    prompt: `En el plano del feudo ves pequeñas parcelas junto a la aldea donde cada familia campesina cultiva cereal para sobrevivir, entregando después parte del grano al castillo.`,
+    options: [`Los mansos`, `El scriptorium`, `La nave central`],
+    correct: 0,
+    explain: `Exacto: los mansos eran las parcelas cedidas por el señor a las familias campesinas a cambio de rentas en especie y trabajo.`
+  },
+  {
+    id: `v3`,
+    prompt: `Visitas el casco monumental de Cáceres o el castillo de Trujillo: distingues torres almenadas, murallas gruesas y posición elevada sobre el entorno rural.`,
+    options: [`Un taller gremial de artesanos`, `Un burgo o fortaleza señorial de defensa y control territorial`, `Una mezquita de peregrinación`],
+    correct: 1,
+    explain: `Muy bien: las torres y castillos extremeños cumplían la función defensiva del castillo feudal (burgo), protegiendo a la población y simbolizando el poder señorial.`
+  },
+  {
+    id: `v4`,
+    prompt: `En un ábside románico pintado al fresco aparece una figura frontal rodeada por una almendra mística, con la mano derecha alzando dos dedos y la izquierda sosteniendo un libro abierto.`,
+    options: [`El Pantocrátor (función didáctica)`, `Una escena de barbecho`, `La investidura de un caballero`],
+    correct: 0,
+    explain: `Acertaste: el Pantocrátor enseñaba visualmente a los fieles analfabetos el mensaje cristiano («Yo soy la luz del mundo») desde el ábside.`
+  }
+];
+
+const DILEMMAS = [
+  {
+    id: `d1`,
+    role: `Año 1185 · Joven noble en un castillo fronterizo`,
+    situation: `El conde te ofrece un feudo con dos aldeas si le juras fidelidad. Al año siguiente entra en conflicto armado y te exige acudir con diez jinetes.`,
+    choices: [
+      {
+        label: `Acudo con mis hombres y cumplo mi juramento`,
+        outcome: `Cumples el «auxilium et consilium» pactado en el homenaje. Conservas tu feudo y ganas prestigio como caballero leal.`
+      },
+      {
+        label: `Me niego a luchar para ahorrar gastos`,
+        outcome: `Rompes el pacto de vasallaje (felonía). El señor puede arrebatarte el feudo que recibiste en la investidura y declararte traidor.`
+      }
+    ]
+  },
+  {
+    id: `d2`,
+    role: `Año 1090 · Siervo en el manso tras una mala cosecha`,
+    situation: `Una helada ha arruinado la mitad de tu trigo, pero el mayordomo del señor reclama el pago del censo y la Iglesia exige el diezmo.`,
+    choices: [
+      {
+        label: `Huyo de noche hacia otra comarca sin permiso`,
+        outcome: `Al ser siervo estás adscrito a la tierra. Si te capturan fuera del feudo sin autorización señorial, sufrirás duros castigos por incumplir la dependencia feudal.`
+      },
+      {
+        label: `Pido aplazamiento y cumplo días extra en la reserva`,
+        outcome: `Es la salida habitual dentro del sistema señorial: el campesino sobrevivía endeudándose o realizando más jornadas gratuitas en la reserva del señor.`
+      }
+    ]
+  },
+  {
+    id: `d3`,
+    role: `Año 1140 · Monje copista en el scriptorium`,
+    situation: `Llega al monasterio un antiguo manuscrito romano de agricultura y geometría muy deteriorado, mientras el abad pide copiar solo libros litúrgicos.`,
+    choices: [
+      {
+        label: `Propongo copiar ambos en el scriptorium`,
+        outcome: `¡Gran visión histórica! Los monasterios salvaron la cultura clásica griega y latina copiando tanto obras cristianas como tratados antiguos de ciencia y literatura.`
+      },
+      {
+        label: `Dejo que el pergamino antiguo se pierda`,
+        outcome: `Sin la labor de copia de los scriptoria medievales, hoy desconoceríamos gran parte del pensamiento de Aristóteles, Cicerón o la ingeniería romana.`
+      }
+    ]
+  }
+];
+
+const QUIZ_QUESTIONS = [
+  {
+    id: `q1`,
+    q: `1. ¿Cuál fue una causa directa del nacimiento del feudalismo en Europa occidental entre los siglos IX y X?`,
+    options: [
+      `La invención de la imprenta y la llegada a América.`,
+      `La debilidad de los reyes tras la división del Imperio Carolingio y la inseguridad por invasiones de vikingos, sarracenos y húngaros.`,
+      `La desaparición completa de la agricultura en las aldeas.`
+    ],
+    correct: 1,
+    whyOk: `¡Correcto! Al no poder defender un territorio tan amplio ante las segundas invasiones, los monarcas entregaron feudos a los nobles a cambio de defensa militar.`,
+    whyKo: `Revisa el Módulo 1: la imprenta y América marcan el final de la Edad Media (1453/1492), y la agricultura era precisamente la base económica. El feudalismo nació por la fragmentación carolingia y la inseguridad de las invasiones.`
+  },
+  {
+    id: `q2`,
+    q: `2. ¿Qué dos ceremonias sellaban el pacto de vasallaje entre un señor y su vasallo?`,
+    options: [
+      `El diezmo y el barbecho.`,
+      `El homenaje (juramento de fidelidad) y la investidura (entrega simbólica del feudo).`,
+      `El Concilio de Clermont y el Tratado de Ramla.`
+    ],
+    correct: 1,
+    whyOk: `¡Exacto! En el homenaje el vasallo juraba auxilio militar y consejo (auxilium et consilium), y en la investidura recibía el feudo.`,
+    whyKo: `¡Cuidado! El diezmo era un impuesto eclesiástico y el barbecho una técnica agrícola; Clermont y Ramla pertenecen a las Cruzadas. El vasallaje se formalizaba con el homenaje y la investidura.`
+  },
+  {
+    id: `q3`,
+    q: `3. ¿Qué diferenciaba jurídicamente a un siervo medieval de un esclavo de la Antigüedad?`,
+    options: [
+      `El siervo no pagaba ningún tipo de renta ni trabajaba la tierra.`,
+      `El siervo era jurídicamente libre y no podía ser vendido separado de la tierra, aunque no podía abandonar el feudo.`,
+      `El siervo pertenecía al estamento de los bellatores.`
+    ],
+    correct: 1,
+    whyOk: `¡Muy bien! El siervo formaba parte de los laboratores; estaba adscrito al feudo, pero conservaba derechos personales mínimos y vínculo familiar con su parcela.`,
+    whyKo: `Error común: los siervos sí trabajaban duro y pagaban rentas, y pertenecían al estamento no privilegiado (campesinado). Su diferencia frente al esclavo era no poder ser vendido por separado de la tierra.`
+  },
+  {
+    id: `q4`,
+    q: `4. En un feudo medieval, ¿para qué servía la técnica del barbecho?`,
+    options: [
+      `Para dejar descansar parte de la tierra cultivable y que recuperara su fertilidad.`,
+      `Para fortificar la puerta principal del castillo.`,
+      `Para copiar pergaminos con tinta dorada.`
+    ],
+    correct: 0,
+    whyOk: `¡Acertado! Al no existir fertilizantes químicos, el barbecho permitía regenerar el suelo dejando una hoja sin sembrar cada año.`,
+    whyKo: `Repasa el Módulo 3: el barbecho es una técnica agrícola de descanso del suelo, no un elemento defensivo ni cultural.`
+  },
+  {
+    id: `q5`,
+    q: `5. ¿Qué ocurría en el scriptorium de un monasterio benedictino?`,
+    options: [
+      `Se juzgaban los delitos cometidos en el feudo.`,
+      `Los monjes copiaban a mano e ilustraban manuscritos religiosos y clásicos.`,
+      `Se almacenaba la madera del bosque comunal.`
+    ],
+    correct: 1,
+    whyOk: `¡Perfecto! Gracias al trabajo paciente de los monjes copistas en el scriptorium se conservaron las obras de la Antigüedad.`,
+    whyKo: `Recuerda el Módulo 4 («ora et labora»): administrar justicia era función del señor feudal en el castillo; el scriptorium era la sala de copia de libros.`
+  },
+  {
+    id: `q6`,
+    q: `6. ¿Qué elementos permiten reconocer a simple vista la arquitectura de una iglesia románica?`,
+    options: [
+      `Muros muy delgados de cristal y arcos apuntados.`,
+      `Planta de cruz latina, arco de medio punto, bóveda de cañón y muros gruesos con interiores oscuros.`,
+      `Torres de acero y tejados planos sin bóvedas.`
+    ],
+    correct: 1,
+    whyOk: `¡Excelente! La piedra pesada de la bóveda de cañón requería muros gruesos y pocos vanos, creando templos sólidos que movían al recogimiento.`,
+    whyKo: `Atención: los muros delgados con grandes vidrieras y arcos apuntados son propios del estilo gótico posterior. El Románico usa arco de medio punto, bóveda de cañón y muros gruesos.`
+  },
+  {
+    id: `q7`,
+    q: `7. ¿Cuál fue una consecuencia importante de las Cruzadas para Europa occidental?`,
+    options: [
+      `El cierre total del mar Mediterráneo al comercio europeo.`,
+      `El impulso de los intercambios comerciales con Oriente (favoreciendo a Venecia y Pisa) y el fortalecimiento de la autoridad del papado.`,
+      `La desaparición de todas las órdenes militares cristianas.`
+    ],
+    correct: 1,
+    whyOk: `¡Correcto! Además de surgir órdenes como los Templarios, el transporte de tropas y mercancías revitalizó las ciudades mercantiles italianas.`,
+    whyKo: `Revisa el Módulo 6: lejos de cerrarse, el comercio mediterráneo creció muchísimo gracias a las rutas abiertas por Venecia y Pisa, y nacieron nuevas órdenes militares.`
+  },
+  {
+    id: `q8`,
+    q: `8. Si observamos las murallas de Cáceres, la Torre de Bujaco o los castillos de Trujillo y Alburquerque, ¿qué función histórica medieval representan principalmente?`,
+    options: [
+      `Eran fábricas textiles del siglo XIX.`,
+      `Eran estructuras fortificadas clave para la defensa, el control señorial del territorio y la protección de las rutas medievales en Extremadura.`,
+      `Eran puertos fluviales del Imperio Carolingio.`
+    ],
+    correct: 1,
+    whyOk: `¡Sobresaliente! El patrimonio fortificado de Cáceres y Extremadura refleja el poder señorial, militar y defensivo de la sociedad feudal y de la Reconquista.`,
+    whyKo: `Piensa en el contexto extremeño del Módulo 3: ni son fábricas modernas ni carolingias; las murallas y castillos de Cáceres, Trujillo o Alburquerque servían para defender y controlar los señoríos y villas.`
+  }
+];
+
+/* =========================================================
+   ESTADO GLOBAL PERSISTENTE (notebookAppApi)
+   ========================================================= */
+let appState = {
+  completedModules: [],
+  matchedIds: [],
+  visualSolvedIds: [],
+  dilemmaChoices: {},
+  quizAnswers: {},
+  reflectionText: ``,
+  reflectionChecks: { 1: false, 2: false, 3: false },
+  reflectionClaimed: false,
+  udlEasyRead: false,
+  udlHighlightTerms: false
+};
+
+let currentGlossaryCat = `todos`;
+let selectedMatchTermId = null;
+
+/* =========================================================
+   INICIALIZACIÓN Y PERSISTENCIA
+   ========================================================= */
+async function initApp() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        appState = Object.assign({}, appState, saved);
+        if (!Array.isArray(appState.completedModules)) appState.completedModules = [];
+        if (!Array.isArray(appState.matchedIds)) appState.matchedIds = [];
+        if (!Array.isArray(appState.visualSolvedIds)) appState.visualSolvedIds = [];
+        if (!appState.dilemmaChoices || typeof appState.dilemmaChoices !== 'object') appState.dilemmaChoices = {};
+        if (!appState.quizAnswers || typeof appState.quizAnswers !== 'object') appState.quizAnswers = {};
+        if (!appState.reflectionChecks || typeof appState.reflectionChecks !== 'object') {
+          appState.reflectionChecks = { 1: false, 2: false, 3: false };
+        }
+      }
+    }
+  } catch (err) {
+    // Continúa con estado inicial limpio si no hay sesión guardada
+  }
+
+  applyUdlState();
+  renderGlossary();
+  showM1Step(0, document.querySelector('#modulo-1 .chip-btn'));
+  selectEstate('rey', document.getElementById('pyr-rey'));
+  selectFiefPart('castillo', document.getElementById('fief-castillo'));
+  setBarbechoYear(1);
+  showMonasteryPart('scriptorium', document.querySelector('#modulo-4 .chip-btn'));
+  selectRomanesque('nave', document.getElementById('rom-nave'));
+  showCrusadeStep(0, document.querySelector('#modulo-6 .chip-btn'));
+
+  renderMatchingBoard();
+  renderVisualChallenges();
+  renderDilemmas();
+  renderQuiz();
+  restoreReflectionUI();
+  updateMissionHUD();
+
+  if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+    lucide.createIcons();
+  }
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+async function saveState() {
+  try {
+    if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+      await window.notebookAppApi.setAppState(appState);
+    }
+  } catch (err) {
+    // Fallo silencioso no bloqueante
+  }
+}
+
+/* =========================================================
+   HUD GAMIFICADO Y RANGOS
+   ========================================================= */
+function calculateXP() {
+  let xp = 0;
+  xp += appState.completedModules.length * 50;
+  xp += appState.matchedIds.length * 20;
+  xp += appState.visualSolvedIds.length * 25;
+  xp += Object.keys(appState.dilemmaChoices).length * 20;
+  QUIZ_QUESTIONS.forEach(function (item) {
+    if (appState.quizAnswers[item.id] === item.correct) {
+      xp += 25;
+    }
+  });
+  if (appState.reflectionClaimed) xp += 100;
+  return xp;
+}
+
+function getRankInfo(xp) {
+  if (xp >= 600) return { title: `Maestre`, next: `¡Rango máximo alcanzado!` };
+  if (xp >= 380) return { title: `Caballero / Dama`, next: `Siguiente rango: 600 XP` };
+  if (xp >= 150) return { title: `Escudero / a`, next: `Siguiente rango: 380 XP` };
+  return { title: `Aspirante`, next: `Siguiente rango: 150 XP` };
+}
+
+function updateMissionHUD() {
+  const xp = calculateXP();
+  const rank = getRankInfo(xp);
+  const sealsCount = appState.completedModules.length;
+
+  const hudRank = document.getElementById('hud-rank');
+  const hudNext = document.getElementById('hud-rank-next');
+  const hudSeals = document.getElementById('hud-seals');
+  const hudXp = document.getElementById('hud-xp');
+  const hudQuizStat = document.getElementById('hud-quiz-stat');
+
+  if (hudRank) hudRank.textContent = rank.title;
+  if (hudNext) hudNext.textContent = rank.next;
+  if (hudSeals) hudSeals.textContent = sealsCount + ` / 6`;
+  if (hudXp) hudXp.textContent = xp + ` XP`;
+
+  let quizAnswered = Object.keys(appState.quizAnswers).length;
+  let quizCorrect = 0;
+  QUIZ_QUESTIONS.forEach(function (q) {
+    if (appState.quizAnswers[q.id] === q.correct) quizCorrect += 1;
+  });
+  if (hudQuizStat) {
+    hudQuizStat.textContent = quizAnswered === 0
+      ? `Test: sin iniciar`
+      : `Test: ` + quizCorrect + ` / ` + QUIZ_QUESTIONS.length + ` aciertos`;
+  }
+
+  // Progreso global (6 módulos + 5 parejas + 4 visuales + 3 dilemas + 8 quiz + reto = 27 hitos)
+  const doneSteps = sealsCount
+    + appState.matchedIds.length
+    + appState.visualSolvedIds.length
+    + Object.keys(appState.dilemmaChoices).length
+    + quizAnswered
+    + (appState.reflectionClaimed ? 1 : 0);
+  const pct = Math.min(100, Math.round((doneSteps / 27) * 100));
+
+  const pctEl = document.getElementById('hud-progress-pct');
+  const fillEl = document.getElementById('mission-progress-fill');
+  const barEl = document.getElementById('mission-progressbar');
+  if (pctEl) pctEl.textContent = pct + `% de la crónica completada`;
+  if (fillEl) fillEl.style.width = pct + `%`;
+  if (barEl) barEl.setAttribute('aria-valuenow', String(pct));
+
+  // Actualizar botones y pills de cada módulo
+  ['m1', 'm2', 'm3', 'm4', 'm5', 'm6'].forEach(function (mId) {
+    const isDone = appState.completedModules.indexOf(mId) !== -1;
+    const btn = document.getElementById('btn-complete-' + mId);
+    const pill = document.getElementById('pill-' + mId);
+    if (btn) {
+      if (isDone) {
+        btn.classList.remove('btn-secondary');
+        btn.classList.add('btn-emerald');
+        btn.textContent = `Sello conseguido ✓`;
+      } else {
+        btn.classList.remove('btn-emerald');
+        btn.classList.add('btn-secondary');
+        btn.textContent = `Completar módulo (+50 XP)`;
+      }
+    }
+    if (pill) {
+      if (isDone) pill.classList.add('is-done');
+      else pill.classList.remove('is-done');
+    }
+  });
+}
+
+function toggleModuleComplete(mId) {
+  const idx = appState.completedModules.indexOf(mId);
+  if (idx === -1) {
+    appState.completedModules.push(mId);
+  } else {
+    appState.completedModules.splice(idx, 1);
+  }
+  updateMissionHUD();
+  saveState();
+}
+
+/* =========================================================
+   CONTROLES DUA Y GLOSARIO
+   ========================================================= */
+function applyUdlState() {
+  const btnRead = document.getElementById('btn-udl-read');
+  const btnTerms = document.getElementById('btn-udl-terms');
+  if (appState.udlEasyRead) {
+    document.body.classList.add('udl-easy-read');
+    if (btnRead) { btnRead.classList.add('btn-primary'); btnRead.classList.remove('btn-secondary'); }
+  } else {
+    document.body.classList.remove('udl-easy-read');
+    if (btnRead) { btnRead.classList.remove('btn-primary'); btnRead.classList.add('btn-secondary'); }
+  }
+  if (appState.udlHighlightTerms) {
+    document.body.classList.add('udl-highlight-terms');
+    if (btnTerms) { btnTerms.classList.add('btn-primary'); btnTerms.classList.remove('btn-secondary'); }
+  } else {
+    document.body.classList.remove('udl-highlight-terms');
+    if (btnTerms) { btnTerms.classList.remove('btn-primary'); btnTerms.classList.add('btn-secondary'); }
+  }
+}
+
+function toggleEasyRead() {
+  appState.udlEasyRead = !appState.udlEasyRead;
+  applyUdlState();
+  saveState();
+}
+
+function toggleHighlightTerms() {
+  appState.udlHighlightTerms = !appState.udlHighlightTerms;
+  applyUdlState();
+  saveState();
+}
+
+function inspectTerm(termId) {
+  const found = GLOSSARY_DATA.find(function (item) { return item.id === termId; });
+  if (!found) return;
+  const box = document.getElementById('term-inspector');
+  const title = document.getElementById('inspector-term-title');
+  const def = document.getElementById('inspector-term-def');
+  const cat = document.getElementById('inspector-cat');
+  const catNames = { sociedad: `Política y Sociedad`, economia: `Economía y Feudo`, iglesia: `Iglesia y Arte`, cruzadas: `Cruzadas` };
+  if (title) title.textContent = found.term;
+  if (def) def.textContent = found.def;
+  if (cat) cat.textContent = catNames[found.cat] || `Glosario`;
+  if (box) box.classList.add('is-open');
+}
+
+function closeInspector() {
+  const box = document.getElementById('term-inspector');
+  if (box) box.classList.remove('is-open');
+}
+
+function setGlossaryCat(cat, btn) {
+  currentGlossaryCat = cat;
+  const strip = btn && btn.parentElement;
+  if (strip) {
+    strip.querySelectorAll('.chip-btn').forEach(function (b) { b.classList.remove('is-active'); });
+  }
+  if (btn) btn.classList.add('is-active');
+  filterGlossary();
+}
+
+function filterGlossary() {
+  renderGlossary();
+}
+
+function renderGlossary() {
+  const grid = document.getElementById('glossary-grid');
+  const searchEl = document.getElementById('glossary-search');
+  if (!grid) return;
+  const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+  const filtered = GLOSSARY_DATA.filter(function (item) {
+    const matchCat = currentGlossaryCat === `todos` || item.cat === currentGlossaryCat;
+    const matchText = !query
+      || item.term.toLowerCase().indexOf(query) !== -1
+      || item.def.toLowerCase().indexOf(query) !== -1;
+    return matchCat && matchText;
+  });
+
+  grid.innerHTML = '';
+  if (filtered.length === 0) {
+    const empty = document.createElement('p');
+    empty.textContent = `No hay ningún término medieval que coincida con tu búsqueda. Prueba con otra palabra o selecciona «Todos».`;
+    grid.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(function (item) {
+    const card = document.createElement('article');
+    card.className = 'glossary-card';
+    const h = document.createElement('h3');
+    h.className = 'subhead';
+    h.style.fontSize = '1.25rem';
+    h.style.color = 'var(--primary)';
+    h.textContent = item.term;
+    const p = document.createElement('p');
+    p.style.marginBottom = '0';
+    p.style.fontSize = '0.92rem';
+    p.textContent = item.def;
+    card.appendChild(h);
+    card.appendChild(p);
+    grid.appendChild(card);
+  });
+}
+
+/* =========================================================
+   LABORATORIOS INTERACTIVOS DE LOS 6 MÓDULOS
+   ========================================================= */
+function activateChip(btn) {
+  if (!btn || !btn.parentElement) return;
+  btn.parentElement.querySelectorAll('.chip-btn').forEach(function (b) {
+    b.classList.remove('is-active');
+  });
+  btn.classList.add('is-active');
+}
+
+function showM1Step(index, btn) {
+  activateChip(btn);
+  const box = document.getElementById('m1-lab-box');
+  const item = M1_STEPS[index];
+  if (!box || !item) return;
+  box.innerHTML = '';
+  const h = document.createElement('strong');
+  h.textContent = item.title;
+  const p = document.createElement('p');
+  p.style.marginBottom = '0';
+  p.textContent = item.body;
+  box.appendChild(h);
+  box.appendChild(p);
+}
+
+function selectEstate(key, el) {
+  document.querySelectorAll('#modulo-2 .svg-hotspot').forEach(function (node) {
+    node.classList.remove('is-selected');
+  });
+  if (el) el.classList.add('is-selected');
+  const box = document.getElementById('m2-lab-box');
+  const data = M2_ESTATES[key];
+  if (!box || !data) return;
+  box.innerHTML = '';
+  const h = document.createElement('strong');
+  h.textContent = data.title;
+  const p = document.createElement('p');
+  p.style.marginBottom = '0';
+  p.textContent = data.desc;
+  box.appendChild(h);
+  box.appendChild(p);
+}
+
+function selectFiefPart(key, el) {
+  document.querySelectorAll('#modulo-3 .svg-hotspot').forEach(function (node) {
+    node.classList.remove('is-selected');
+  });
+  if (el) el.classList.add('is-selected');
+  const box = document.getElementById('m3-lab-box');
+  const data = M3_FIEF[key];
+  if (!box || !data) return;
+  box.innerHTML = '';
+  const h = document.createElement('strong');
+  h.textContent = data.title;
+  const p = document.createElement('p');
+  p.style.marginBottom = '0';
+  p.textContent = data.desc;
+  box.appendChild(h);
+  box.appendChild(p);
+}
+
+function setBarbechoYear(year) {
+  const b1 = document.getElementById('btn-barbecho-1');
+  const b2 = document.getElementById('btn-barbecho-2');
+  const grid = document.getElementById('barbecho-grid');
+  if (b1 && b2) {
+    if (year === 1) { b1.classList.add('is-active'); b2.classList.remove('is-active'); }
+    else { b2.classList.add('is-active'); b1.classList.remove('is-active'); }
+  }
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  const p1 = document.createElement('div');
+  p1.style.padding = 'var(--space-sm) var(--space-md)';
+  p1.style.borderRadius = 'var(--rounded)';
+  p1.style.border = '1px solid var(--outline-variant)';
+
+  const p2 = document.createElement('div');
+  p2.style.padding = 'var(--space-sm) var(--space-md)';
+  p2.style.borderRadius = 'var(--rounded)';
+  p2.style.border = '1px solid var(--outline-variant)';
+
+  if (year === 1) {
+    p1.style.background = 'var(--tertiary-container)';
+    p1.innerHTML = `<strong>Hoja A: Trigo sembrado</strong><br><span style="font-size:0.875rem;">Produce grano para pan y rentas.</span>`;
+    p2.style.background = 'var(--surface-container-high)';
+    p2.innerHTML = `<strong>Hoja B: En barbecho</strong><br><span style="font-size:0.875rem;">Descansa sin sembrar para recuperar nutrientes.</span>`;
+  } else {
+    p1.style.background = 'var(--surface-container-high)';
+    p1.innerHTML = `<strong>Hoja A: En barbecho</strong><br><span style="font-size:0.875rem;">Reposa este año tras dar cosecha.</span>`;
+    p2.style.background = 'var(--tertiary-container)';
+    p2.innerHTML = `<strong>Hoja B: Trigo sembrado</strong><br><span style="font-size:0.875rem;">Tierra descansada lista para producir.</span>`;
+  }
+  grid.appendChild(p1);
+  grid.appendChild(p2);
+}
+
+function showMonasteryPart(key, btn) {
+  activateChip(btn);
+  const box = document.getElementById('m4-lab-box');
+  const data = M4_MONASTERY[key];
+  if (!box || !data) return;
+  box.innerHTML = '';
+  const h = document.createElement('strong');
+  h.textContent = data.title;
+  const p = document.createElement('p');
+  p.style.marginBottom = '0';
+  p.textContent = data.desc;
+  box.appendChild(h);
+  box.appendChild(p);
+}
+
+function selectRomanesque(key, el) {
+  document.querySelectorAll('#modulo-5 .svg-hotspot').forEach(function (node) {
+    node.classList.remove('is-selected');
+  });
+  if (el) el.classList.add('is-selected');
+  const box = document.getElementById('m5-lab-box');
+  const data = M5_ROMANESQUE[key];
+  if (!box || !data) return;
+  box.innerHTML = '';
+  const h = document.createElement('strong');
+  h.textContent = data.title;
+  const p = document.createElement('p');
+  p.style.marginBottom = '0';
+  p.textContent = data.desc;
+  box.appendChild(h);
+  box.appendChild(p);
+}
+
+function showCrusadeStep(index, btn) {
+  activateChip(btn);
+  const box = document.getElementById('m6-lab-box');
+  const data = M6_CRUSADES[index];
+  if (!box || !data) return;
+  box.innerHTML = '';
+  const h = document.createElement('strong');
+  h.textContent = data.title;
+  const p = document.createElement('p');
+  p.style.marginBottom = '0';
+  p.textContent = data.desc;
+  box.appendChild(h);
+  box.appendChild(p);
+}
+
+/* =========================================================
+   ZONA DE PRÁCTICA (ASOCIACIÓN, ANÁLISIS VISUAL, DILEMAS)
+   ========================================================= */
+const SHUFFLED_DEFS = [
+  MATCH_PAIRS[2],
+  MATCH_PAIRS[0],
+  MATCH_PAIRS[4],
+  MATCH_PAIRS[1],
+  MATCH_PAIRS[3]
+];
+
+function renderMatchingBoard() {
+  const termsCol = document.getElementById('match-terms-col');
+  const defsCol = document.getElementById('match-defs-col');
+  const badge = document.getElementById('match-score-badge');
+  if (!termsCol || !defsCol) return;
+
+  termsCol.innerHTML = '';
+  defsCol.innerHTML = '';
+
+  MATCH_PAIRS.forEach(function (pair) {
+    const isMatched = appState.matchedIds.indexOf(pair.id) !== -1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'match-btn' + (isMatched ? ' is-matched' : '') + (selectedMatchTermId === pair.id ? ' is-selected' : '');
+    btn.textContent = isMatched ? pair.term + ` ✓` : pair.term;
+    btn.disabled = isMatched;
+    btn.onclick = function () { selectMatchTerm(pair.id); };
+    termsCol.appendChild(btn);
+  });
+
+  SHUFFLED_DEFS.forEach(function (pair) {
+    const isMatched = appState.matchedIds.indexOf(pair.id) !== -1;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'match-btn' + (isMatched ? ' is-matched' : '');
+    btn.textContent = pair.def;
+    btn.disabled = isMatched;
+    btn.onclick = function () { tryMatchDefinition(pair.id); };
+    defsCol.appendChild(btn);
+  });
+
+  if (badge) {
+    badge.textContent = appState.matchedIds.length + ` / ` + MATCH_PAIRS.length + ` emparejados`;
+  }
+}
+
+function selectMatchTerm(pairId) {
+  selectedMatchTermId = (selectedMatchTermId === pairId) ? null : pairId;
+  renderMatchingBoard();
+}
+
+function tryMatchDefinition(defPairId) {
+  const fb = document.getElementById('match-feedback');
+  if (!selectedMatchTermId) {
+    if (fb) {
+      fb.className = 'feedback-box is-visible is-ko';
+      fb.textContent = `Primero haz clic en un término de la columna izquierda y luego en su definición.`;
+    }
+    return;
+  }
+  if (selectedMatchTermId === defPairId) {
+    if (appState.matchedIds.indexOf(defPairId) === -1) {
+      appState.matchedIds.push(defPairId);
+    }
+    selectedMatchTermId = null;
+    if (fb) {
+      fb.className = 'feedback-box is-visible is-ok';
+      fb.textContent = `¡Pareja correcta! Has ganado +20 XP.`;
+    }
+    renderMatchingBoard();
+    updateMissionHUD();
+    saveState();
+  } else {
+    selectedMatchTermId = null;
+    if (fb) {
+      fb.className = 'feedback-box is-visible is-ko';
+      fb.textContent = `Esa definición pertenece a otro concepto. Vuelve a intentarlo consultando los módulos o el glosario.`;
+    }
+    renderMatchingBoard();
+  }
+}
+
+function renderVisualChallenges() {
+  const container = document.getElementById('visual-challenges-list');
+  const badge = document.getElementById('visual-score-badge');
+  if (!container) return;
+  container.innerHTML = '';
+
+  VISUAL_CHALLENGES.forEach(function (ch, idx) {
+    const solved = appState.visualSolvedIds.indexOf(ch.id) !== -1;
+    const card = document.createElement('div');
+    card.style.padding = 'var(--space-md)';
+    card.style.background = 'var(--surface-container-low)';
+    card.style.borderRadius = 'var(--rounded)';
+    card.style.border = 'var(--warm-hairline)';
+    card.style.display = 'grid';
+    card.style.gap = 'var(--space-sm)';
+
+    const p = document.createElement('p');
+    p.style.marginBottom = '0';
+    p.innerHTML = `<strong>Pista ` + (idx + 1) + `:</strong> ` + ch.prompt;
+    card.appendChild(p);
+
+    const optRow = document.createElement('div');
+    optRow.className = 'tab-strip';
+    ch.options.forEach(function (optText, optIdx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'chip-btn';
+      if (solved && optIdx === ch.correct) {
+        btn.classList.add('is-active');
+      }
+      btn.textContent = optText;
+      btn.onclick = function () { answerVisualChallenge(ch.id, optIdx); };
+      optRow.appendChild(btn);
+    });
+    card.appendChild(optRow);
+
+    const fb = document.createElement('div');
+    fb.id = 'vis-fb-' + ch.id;
+    fb.className = 'feedback-box' + (solved ? ' is-visible is-ok' : '');
+    if (solved) fb.textContent = ch.explain;
+    card.appendChild(fb);
+
+    container.appendChild(card);
+  });
+
+  if (badge) {
+    badge.textContent = appState.visualSolvedIds.length + ` / ` + VISUAL_CHALLENGES.length + ` pistas resueltas`;
+  }
+}
+
+function answerVisualChallenge(chId, optIdx) {
+  const ch = VISUAL_CHALLENGES.find(function (c) { return c.id === chId; });
+  const fb = document.getElementById('vis-fb-' + chId);
+  if (!ch || !fb) return;
+
+  if (optIdx === ch.correct) {
+    if (appState.visualSolvedIds.indexOf(chId) === -1) {
+      appState.visualSolvedIds.push(chId);
+    }
+    renderVisualChallenges();
+    updateMissionHUD();
+    saveState();
+  } else {
+    fb.className = 'feedback-box is-visible is-ko';
+    fb.textContent = `No es exactamente ese elemento. Fíjate bien en los materiales o en la función descrita e inténtalo de nuevo.`;
+  }
+}
+
+function renderDilemmas() {
+  const container = document.getElementById('dilemma-cards');
+  if (!container) return;
+  container.innerHTML = '';
+
+  DILEMMAS.forEach(function (dil) {
+    const chosenIdx = appState.dilemmaChoices[dil.id];
+    const card = document.createElement('article');
+    card.className = 'dilemma-card';
+
+    const tag = document.createElement('span');
+    tag.className = 'badge-brass';
+    tag.textContent = dil.role;
+
+    const p = document.createElement('p');
+    p.style.marginBottom = '0';
+    p.textContent = dil.situation;
+
+    const opts = document.createElement('div');
+    opts.className = 'dilemma-options';
+
+    dil.choices.forEach(function (choice, cIdx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'match-btn' + (chosenIdx === cIdx ? ' is-matched' : '');
+      btn.textContent = choice.label;
+      btn.onclick = function () { chooseDilemma(dil.id, cIdx); };
+      opts.appendChild(btn);
+    });
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback-box' + (chosenIdx !== undefined ? ' is-visible is-ok' : '');
+    if (chosenIdx !== undefined && dil.choices[chosenIdx]) {
+      fb.textContent = dil.choices[chosenIdx].outcome;
+    }
+
+    card.appendChild(tag);
+    card.appendChild(p);
+    card.appendChild(opts);
+    card.appendChild(fb);
+    container.appendChild(card);
+  });
+}
+
+function chooseDilemma(dilId, cIdx) {
+  appState.dilemmaChoices[dilId] = cIdx;
+  renderDilemmas();
+  updateMissionHUD();
+  saveState();
+}
+
+/* =========================================================
+   AUTOEVALUACIÓN INTERACTIVA CON RETROALIMENTACIÓN INMEDIATA
+   ========================================================= */
+function renderQuiz() {
+  const list = document.getElementById('quiz-list');
+  const scoreBadge = document.getElementById('quiz-live-score');
+  if (!list) return;
+  list.innerHTML = '';
+
+  let correctCount = 0;
+
+  QUIZ_QUESTIONS.forEach(function (item) {
+    const userChoice = appState.quizAnswers[item.id];
+    const answered = userChoice !== undefined;
+    if (answered && userChoice === item.correct) correctCount += 1;
+
+    const qCard = document.createElement('article');
+    qCard.className = 'quiz-question';
+
+    const qTitle = document.createElement('h3');
+    qTitle.className = 'subhead';
+    qTitle.style.fontSize = '1.25rem';
+    qTitle.textContent = item.q;
+    qCard.appendChild(qTitle);
+
+    const optsWrap = document.createElement('div');
+    optsWrap.className = 'quiz-options';
+
+    item.options.forEach(function (optText, idx) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'quiz-opt-btn';
+      btn.disabled = answered;
+
+      if (answered) {
+        if (idx === item.correct) btn.classList.add('is-correct');
+        else if (idx === userChoice) btn.classList.add('is-wrong');
+      }
+
+      const letter = ['A', 'B', 'C'][idx] || '';
+      const badge = document.createElement('strong');
+      badge.textContent = letter + `.`;
+      const span = document.createElement('span');
+      span.textContent = optText;
+
+      btn.appendChild(badge);
+      btn.appendChild(span);
+      btn.onclick = function () { answerQuiz(item.id, idx); };
+      optsWrap.appendChild(btn);
+    });
+
+    qCard.appendChild(optsWrap);
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback-box';
+    if (answered) {
+      const isRight = userChoice === item.correct;
+      fb.classList.add('is-visible', isRight ? 'is-ok' : 'is-ko');
+      fb.textContent = isRight ? item.whyOk : item.whyKo;
+    }
+    qCard.appendChild(fb);
+    list.appendChild(qCard);
+  });
+
+  if (scoreBadge) {
+    scoreBadge.textContent = correctCount + ` / ` + QUIZ_QUESTIONS.length + ` aciertos`;
+  }
+}
+
+function answerQuiz(qId, optIdx) {
+  if (appState.quizAnswers[qId] !== undefined) return;
+  appState.quizAnswers[qId] = optIdx;
+  renderQuiz();
+  updateMissionHUD();
+  saveState();
+}
+
+function resetQuiz(btn) {
+  if (btn && btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `Pulsa otra vez para reiniciar test`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = 'false';
+    btn.textContent = `Repetir test`;
+  }
+  appState.quizAnswers = {};
+  renderQuiz();
+  updateMissionHUD();
+  saveState();
+}
+
+/* =========================================================
+   RETO FINAL DE REFLEXIÓN HISTÓRICA Y EXPORTACIÓN
+   ========================================================= */
+function restoreReflectionUI() {
+  const ta = document.getElementById('final-reflection-text');
+  if (ta) ta.value = appState.reflectionText || ``;
+
+  [1, 2, 3].forEach(function (num) {
+    const chk = document.getElementById('chk-crit-' + num);
+    if (chk) chk.checked = Boolean(appState.reflectionChecks[num]);
+  });
+
+  updateReflectionStatus();
+}
+
+function insertStarter(text) {
+  const ta = document.getElementById('final-reflection-text');
+  if (!ta) return;
+  const current = ta.value;
+  ta.value = current ? current + `\n` + text : text;
+  ta.focus();
+  onReflectionInput(ta.value);
+}
+
+function onReflectionInput(val) {
+  appState.reflectionText = val;
+  updateReflectionStatus();
+  saveState();
+}
+
+function toggleReflectionCheck(num, isChecked) {
+  appState.reflectionChecks[num] = isChecked;
+  saveState();
+}
+
+function updateReflectionStatus() {
+  const statusEl = document.getElementById('reflection-status');
+  const len = (appState.reflectionText || ``).trim().length;
+  if (!statusEl) return;
+  if (appState.reflectionClaimed) {
+    statusEl.textContent = `¡Reto Final validado! (+100 XP conseguidos).`;
+  } else if (len >= 60) {
+    statusEl.textContent = `Tienes ` + len + ` caracteres escritos. Pulsa «Validar Reto Final» para sumar +100 XP.`;
+  } else {
+    statusEl.textContent = `Llevas ` + len + `/60 caracteres mínimos para validar el Reto Final (+100 XP).`;
+  }
+}
+
+function claimFinalChallenge() {
+  const fb = document.getElementById('final-feedback');
+  const len = (appState.reflectionText || ``).trim().length;
+  if (len < 60) {
+    if (fb) {
+      fb.className = 'feedback-box is-visible is-ko';
+      fb.textContent = `Tu reflexión tiene ` + len + ` caracteres. Amplíala un poco más (mínimo 60 caracteres) conectando los estamentos feudales con la igualdad actual y el patrimonio de Cáceres.`;
+    }
+    return;
+  }
+  appState.reflectionClaimed = true;
+  if (fb) {
+    fb.className = 'feedback-box is-visible is-ok';
+    fb.textContent = `¡Excelente crónica histórica! Has completado el Reto Final (+100 XP) y demostrado comprensión crítica del mundo feudal y del patrimonio extremeño.`;
+  }
+  updateReflectionStatus();
+  updateMissionHUD();
+  saveState();
+}
+
+function exportStudentWork() {
+  const xp = calculateXP();
+  const rank = getRankInfo(xp);
+  let quizOk = 0;
+  QUIZ_QUESTIONS.forEach(function (q) {
+    if (appState.quizAnswers[q.id] === q.correct) quizOk += 1;
+  });
+
+  const lines = [
+    `CUADERNO DE MISIÓN HISTÓRICA — LA EUROPA FEUDAL (2.º ESO · CÁCERES)`,
+    `================================================================`,
+    `Rango alcanzado: ` + rank.title + ` (` + xp + ` XP)`,
+    `Módulos completados: ` + appState.completedModules.length + ` / 6`,
+    `Asociación de conceptos: ` + appState.matchedIds.length + ` / ` + MATCH_PAIRS.length,
+    `Análisis visual: ` + appState.visualSolvedIds.length + ` / ` + VISUAL_CHALLENGES.length,
+    `Autoevaluación: ` + quizOk + ` / ` + QUIZ_QUESTIONS.length + ` aciertos`,
+    ``,
+    `REFLEXIÓN HISTÓRICA FINAL:`,
+    appState.reflectionText ? appState.reflectionText : `(Sin redactar todavía)`
+  ];
+  const content = lines.join(`\n`);
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+    window.notebookAppApi.triggerFileDownload({
+      content: content,
+      contentType: 'text/plain',
+      encoding: 'UTF-8',
+      filename: 'cuaderno_europa_feudal_2eso.txt'
+    });
+  }
+}
+
+function handleResetProgress(btn) {
+  if (btn && btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = `¿Seguro? Pulsa de nuevo`;
+    return;
+  }
+  if (btn) {
+    btn.dataset.armed = 'false';
+    btn.textContent = `Reiniciar misión`;
+  }
+  appState = {
+    completedModules: [],
+    matchedIds: [],
+    visualSolvedIds: [],
+    dilemmaChoices: {},
+    quizAnswers: {},
+    reflectionText: ``,
+    reflectionChecks: { 1: false, 2: false, 3: false },
+    reflectionClaimed: false,
+    udlEasyRead: false,
+    udlHighlightTerms: false
+  };
+  applyUdlState();
+  renderMatchingBoard();
+  renderVisualChallenges();
+  renderDilemmas();
+  renderQuiz();
+  restoreReflectionUI();
+  updateMissionHUD();
+  const fbMatch = document.getElementById('match-feedback');
+  const fbFinal = document.getElementById('final-feedback');
+  if (fbMatch) fbMatch.className = 'feedback-box';
+  if (fbFinal) fbFinal.className = 'feedback-box';
+  saveState();
+}
+
+document.addEventListener('DOMContentLoaded', initApp);
+</script>
+</body>
+</html>
